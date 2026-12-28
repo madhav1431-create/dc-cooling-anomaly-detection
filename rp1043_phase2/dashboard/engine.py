@@ -121,6 +121,30 @@ def _replay(part, d, scores, policy, log):
     return runs
 
 
+def experiment(runs,threshold):
+    """Show the comparative study only when the replay matches its recorded inputs."""
+    from dataset import HERE
+    report=HERE/"reports"/"early.json"
+    if not report.is_file():
+        return None
+    study=json.loads(report.read_bytes())
+    if threshold!=study["threshold"] or digest((HERE/"early/guard.py").read_bytes())!=study["guard_digest"]:
+        raise ValueError("Rebuild the thermal trend comparison")
+    rows=study["runs"]
+    for r in runs:
+        row=rows[r["id"]]
+        windows=r["windows"]
+        added=row["guarded_added"]
+        if (row["n"]!=len(windows) or row["split"]!=r["split"]
+                or row["base"]["primary"]!=sum(w["warning"] for w in windows)
+                or row["base"]["confirmed"]!=sum(w["confirmed"] for w in windows)
+                or row["guarded"]["primary"]!=row["base"]["primary"]+len(set(added))
+                or any(i<1 or i>len(windows) or windows[i-1]["warning"] for i in added)):
+            raise ValueError("Stale trend comparison for "+r["id"])
+    return dict(controls=study["controls"],runs={name:{k:row[k] for k in
+                ("base","guarded","guarded_added")} for name,row in rows.items()})
+
+
 def build_data():
     """Score every eligible window. Run labels are recorded lab conditions, not diagnoses."""
     from targeted.channels import FIELDS, load
@@ -159,7 +183,7 @@ def build_data():
         source=CFG["source"], model=model.info["choice"], strong=STRONG,
         change_limits=LIMITS.tolist(), flow_center=policy.center.tolist(),
         sensors=[dict(code=k, label=label, unit=unit) for k, label, unit in CHANNELS],
-        runs=runs, diagnosis=diagnosis.info,
+        runs=runs, diagnosis=diagnosis.info, trend=experiment(runs,model.threshold),
     )
 
 

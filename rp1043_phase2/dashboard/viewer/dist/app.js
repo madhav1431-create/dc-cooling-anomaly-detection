@@ -59,6 +59,7 @@ function footerText(){
 }
 function monitor(){
  return heading('Chiller monitor')+`<section id="metrics" class="metrics" aria-label="Current window"></section>
+ <div id="trend-note" class="trend-note" hidden>Experimental warning · Recent scores stayed high and thermal readings agreed. The original detector is clear for this window.</div>
  <section class="card diagnosis" id="diagnosis" aria-label="Fault diagnosis"></section>
  <div class="grid"><section class="card chart-card" aria-label="Score chart">
  <div class="row chart-top"><h2>Anomaly score</h2><div class="inline">${selector('range','Chart time range',[['all','Full run'],['3','3 hours'],['1','1 hour']].map(([k,v])=>opt(k,v,scope)).join(''),'compact')}${action('expand','maximize-2','Expand chart')}</div></div>
@@ -107,6 +108,7 @@ function recent(){
 function update(){
  const w=cur();$('metrics').innerHTML=currentMetrics();drawReadings();recent();
  updateDiagnosis(w);
+ $('trend-note').hidden=!data.trend?.runs[run.id]?.guarded_added.includes(w.index);
  $('metrics').querySelector('.metric').title='Score '+fmt(w.score,6)+' / threshold '+fmt(data.threshold,6);
  let brief=document.getElementById('summary');
  if(!brief){brief=document.createElement('div');brief.id='summary';brief.className='inline';$('plot').before(brief)}

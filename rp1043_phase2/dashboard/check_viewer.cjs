@@ -16,6 +16,10 @@ assert.equal(vm.runInContext("data.runs.every(r=>r.windows.every(w=>w.warning===
 assert.equal(vm.runInContext("data.runs.reduce((n,r)=>n+r.windows.length,0)",obj),4012);
 const checkCode=expr=>vm.runInContext(expr,obj);
 assert.equal(checkCode("classifier"),'combined');
+assert(checkCode("split='test';trendComparison(evaluation()).includes('93</strong>')"));
+assert(checkCode("split='extra';trendComparison(evaluation()).includes('51</strong>')"));
+assert(checkCode("split='stress';trendComparison(evaluation()).includes('same windows')"));
+assert(checkCode("split='test';data.runs.every(r=>data.trend.runs[r.id].guarded_added.every(i=>!r.windows[i-1].warning))"));
 assert.equal(checkCode("choose('cf12',145);diagnosisFor(cur())"),'Condenser fouling');
 assert(checkCode("explanationDetails(cur()).includes('agreed')"));
 assert.equal(checkCode("choose('rl10',17);diagnosisFor(cur())"),'Refrigerant undercharge');

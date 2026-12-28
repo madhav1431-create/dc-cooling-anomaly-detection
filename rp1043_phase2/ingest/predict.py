@@ -76,13 +76,16 @@ def _detector():
     return detector, policy
 
 
-def classify(d, predict=None, model_name="Extra Trees", decide=None):
+def classify(d, predict=None, model_name="Extra Trees", decide=None, *, trend=False):
     """Use read_csv output. Optional predict(d) returns seven scores per window in CLASSES order."""
     from diagnosis.replay import Diagnosis
 
     detector, policy = _detector()
     d = {k: d[k] for k in ("x", "time_s", "run", "segment", "row")}
-    scores = detector.scores(d)
+    original = scores = detector.scores(d)
+    if trend:
+        from early.guard import GuardedTrend
+        scores = GuardedTrend().extend(d, original, detector.threshold, detector.estimators[0]["ref"])
     if predict is None:
         predict = Diagnosis().predict
     if decide is None:
@@ -103,6 +106,9 @@ def classify(d, predict=None, model_name="Extra Trees", decide=None):
                          warning=warning, confirmed=confirmed, model=model_name, diagnosis_status=state,
                          displayed_fault=name if state == "identified" else "", raw_top_class=name,
                          **{"score_"+k: v for k, v in zip(CLASSES, p, strict=True)}))
+        if trend:
+            rows[-1].update(primary_mode="Thermal trend (experimental)", original_score=original[i],
+                            extra_warning=bool(warning and original[i] <= detector.threshold))
     return rows
 
 
@@ -124,13 +130,14 @@ def main():
     parser.add_argument("input", type=Path, nargs="?")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--template", type=Path, help="Write a header-only input example and exit")
+    parser.add_argument("--trend", action="store_true", help="Enable experimental thermal trend warnings")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--specialist", action="store_true", help="Use only the thermal specialist for diagnosis")
     modes.add_argument("--baseline", action="store_true", help="Use only Extra Trees for diagnosis")
     args = parser.parse_args()
     try:
         if args.template is not None:
-            if args.input or args.output or args.specialist or args.baseline or args.template.suffix.lower() != ".csv":
+            if args.input or args.output or args.trend or args.specialist or args.baseline or args.template.suffix.lower() != ".csv":
                 parser.error("Use --template with just a new .csv path")
             with args.template.open("x", newline="", encoding="utf-8") as stream:
                 csv.writer(stream).writerow(HEADER)
@@ -140,12 +147,12 @@ def main():
         d, counts = read_csv(args.input)
         if args.specialist:
             from diagnosis.specialist import Specialist
-            records = classify(d, predict=Specialist().predict, model_name="Thermal specialist")
+            records = classify(d, predict=Specialist().predict, model_name="Thermal specialist", trend=args.trend)
         elif args.baseline:
-            records = classify(d)
+            records = classify(d, trend=args.trend)
         else:
             from diagnosis.combined import Combined
-            records = classify(d, predict=Combined().predict, model_name="Combined")
+            records = classify(d, predict=Combined().predict, model_name="Combined", trend=args.trend)
         export_csv(args.output, records)
         print(json.dumps(dict(**counts, warnings=sum(r["warning"] for r in records),
                               confirmed=sum(r["confirmed"] for r in records),
