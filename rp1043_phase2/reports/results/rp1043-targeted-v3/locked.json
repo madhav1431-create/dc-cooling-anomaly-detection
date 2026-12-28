@@ -1,0 +1,80 @@
+{
+  "protocol": "rp1043-targeted-v3",
+  "columns": [
+    "TEI",
+    "TEO",
+    "TCI",
+    "TCO",
+    "PRE",
+    "PRC",
+    "kW",
+    "FWC",
+    "FWE",
+    "TRC_sub",
+    "TEA",
+    "TCA",
+    "TRE",
+    "TRC",
+    "Tsh_suc",
+    "Tsh_dis",
+    "T_suc",
+    "TR_dis",
+    "TWEI",
+    "TWEO",
+    "TWCI",
+    "TWCO",
+    "Amps"
+  ],
+  "choices": {
+    "primary": {
+      "name": "combined/complement:0.12",
+      "threshold": 0.48365208598298726,
+      "rank": 0.5693803884174415
+    },
+    "alternative": {
+      "name": "local/mixed:0.12",
+      "threshold": 0.8339960173176613,
+      "rank": 0.5688139597492874
+    },
+    "control": {
+      "name": "combined/original:0.12",
+      "threshold": 0.4096663877574843,
+      "rank": null
+    }
+  },
+  "settings": 39,
+  "eligible": {
+    "local/mixed:0.12": 0.5688139597492874,
+    "combined/complement:0.12": 0.5693803884174415
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "python": "3.12.10",
+  "seed": 42,
+  "hashes": {
+    "experiments/rp1043-targeted-v3/development/combined.json": "a4b4e9da669b0f808f80019eabb28ae87df61d6cabd09142d240b443a06fa7a0",
+    "experiments/rp1043-targeted-v3/development/combined_0.12.joblib": "d8463a10ce81de83a540a7967141dbfc137c65cec63a87fc186e49998b6aaf77",
+    "experiments/rp1043-targeted-v3/development/combined_0.25.joblib": "983ee7cb13070c0ab57a58c9cda521294847abf02cb014bdae5909d01f7bdc2e",
+    "experiments/rp1043-targeted-v3/development/local.json": "c2c03661462d3c5bfc3a161c6c4a5a2633cc3973a27f4dd5fea3d726cb70748f",
+    "experiments/rp1043-targeted-v3/development/local_0.12.joblib": "d19eae05897d7da94ddbaddc73de91793b33215d6397d7d3ebac147fcde5b75c",
+    "experiments/rp1043-targeted-v3/development/local_0.25.joblib": "f8fc440599c0f31fcf25df772a8ee480a79bfcdd8ba8c898d14e30cf3d622c39",
+    "experiments/rp1043-targeted-v3/development/local_0.45.joblib": "fdf11d64d1f984278a87ef4d8afd98b70f7561fd92965d0a37b330596549215f",
+    "experiments/rp1043-targeted-v3/development/refs.joblib": "d20c3095c4651cf7c5d5d6afeafe0f3e681ffa6c940aef626f152d3f9aea8409",
+    "targeted/channels.py": "639e94d166b28673c1464376de449a63f19a6e7761488de2f9958746566a0803",
+    "targeted/combined.py": "53946379d45d3e3d18149ad798b76bb83bd6d4bde9b4b8e59028c48f0fee2a09",
+    "targeted/freeze.py": "157c3eb7eff275c963f106bc8d1c212c9a29bbb8b05497f0bee382e639d536b2",
+    "targeted/learn.py": "6da2e230e5f48ab114e082785a9d5ad336455418c10004119054b9160f5cda32",
+    "targeted/physics.py": "fdc6790e6f633f6bacee5489436ef80bc3968a39b69e5a3bc69900d15e7cc068",
+    "targeted/__init__.py": "81b48947bfda3b31fdcea2c7cf59a9dea7c947948e2856d24f52c5e237ef95cc",
+    "prepared_targeted/train.json": "5cee1ca64dfdc2471f6414f1bc0463eb87b4a70cca4dfdfe479147465a09ffaa",
+    "prepared_targeted/train.npz": "558e7edd4d2f8a756de02713c90a5ec9a8d853cdcac1642b9a2eece26795c274",
+    "prepared_targeted/validation.json": "f754b6a2b6006867e2bc9976f84adb6ae18155b293d26c8c90955f91ff9bb437",
+    "prepared_targeted/validation.npz": "84235ebddbafcc4341969d79fdf2f75eec01c6e85b94af5840d43e0fa81a8e8f",
+    "improvement/signals.py": "d9f177955aa9e01074101801c9a87c065eaf80d56e1ad2259399a411f525dbe1",
+    "evaluation.py": "4ea5f293098e8adb7bcab6d4cd692490595df718f17d7705d6117e87c75630b2",
+    "protocol.json": "3d7506e1e55648f7cc6613d7a126ed3b1a17be3ebaff1f66804c01892f93fd70"
+  }
+}

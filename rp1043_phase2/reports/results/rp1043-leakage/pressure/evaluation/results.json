@@ -1,0 +1,1087 @@
+{
+  "fixed": {
+    "validation": {
+      "windows": 1690,
+      "by_run": {
+        "cf30": {
+          "windows": 212,
+          "flagged": 212,
+          "flagged_fraction": 1.0
+        },
+        "fwc30": {
+          "windows": 212,
+          "flagged": 212,
+          "flagged_fraction": 1.0
+        },
+        "fwe30": {
+          "windows": 212,
+          "flagged": 212,
+          "flagged_fraction": 1.0
+        },
+        "nc2": {
+          "windows": 211,
+          "flagged": 210,
+          "flagged_fraction": 0.995260663507109
+        },
+        "normal cf2": {
+          "windows": 210,
+          "flagged": 0,
+          "flagged_fraction": 0.0
+        },
+        "normal r": {
+          "windows": 212,
+          "flagged": 4,
+          "flagged_fraction": 0.018867924528301886
+        },
+        "rl30": {
+          "windows": 209,
+          "flagged": 203,
+          "flagged_fraction": 0.9712918660287081
+        },
+        "ro30": {
+          "windows": 212,
+          "flagged": 212,
+          "flagged_fraction": 1.0
+        }
+      },
+      "by_fault": {
+        "cf": {
+          "windows": 212,
+          "flagged": 212,
+          "recall": 1.0
+        },
+        "fwc": {
+          "windows": 212,
+          "flagged": 212,
+          "recall": 1.0
+        },
+        "fwe": {
+          "windows": 212,
+          "flagged": 212,
+          "recall": 1.0
+        },
+        "nc": {
+          "windows": 211,
+          "flagged": 210,
+          "recall": 0.995260663507109
+        },
+        "rl": {
+          "windows": 209,
+          "flagged": 203,
+          "recall": 0.9712918660287081
+        },
+        "ro": {
+          "windows": 212,
+          "flagged": 212,
+          "recall": 1.0
+        }
+      },
+      "recall": 0.9944794952681388,
+      "macro_recall": 0.9944254215893028,
+      "healthy_windows": 422,
+      "false_alarms": 4,
+      "false_positive_rate": 0.009478672985781991,
+      "healthy_hours": 28.137083333333333,
+      "false_alarm_bursts": 2,
+      "bursts_per_healthy_hour": 0.07108057279094908,
+      "tp": 1261,
+      "tn": 418,
+      "fp": 4,
+      "fn": 7,
+      "precision": 0.9968379446640316,
+      "f1": 0.9956573233320174
+    },
+    "test": {
+      "windows": 1689,
+      "by_run": {
+        "cf12": {
+          "windows": 209,
+          "flagged": 163,
+          "flagged_fraction": 0.7799043062200957
+        },
+        "fwc10": {
+          "windows": 212,
+          "flagged": 212,
+          "flagged_fraction": 1.0
+        },
+        "fwe10": {
+          "windows": 208,
+          "flagged": 208,
+          "flagged_fraction": 1.0
+        },
+        "nc1": {
+          "windows": 214,
+          "flagged": 210,
+          "flagged_fraction": 0.9813084112149533
+        },
+        "normal": {
+          "windows": 212,
+          "flagged": 15,
+          "flagged_fraction": 0.07075471698113207
+        },
+        "normal cf4": {
+          "windows": 211,
+          "flagged": 2,
+          "flagged_fraction": 0.009478672985781991
+        },
+        "rl10": {
+          "windows": 211,
+          "flagged": 75,
+          "flagged_fraction": 0.35545023696682465
+        },
+        "ro10": {
+          "windows": 212,
+          "flagged": 212,
+          "flagged_fraction": 1.0
+        }
+      },
+      "by_fault": {
+        "cf": {
+          "windows": 209,
+          "flagged": 163,
+          "recall": 0.7799043062200957
+        },
+        "fwc": {
+          "windows": 212,
+          "flagged": 212,
+          "recall": 1.0
+        },
+        "fwe": {
+          "windows": 208,
+          "flagged": 208,
+          "recall": 1.0
+        },
+        "nc": {
+          "windows": 214,
+          "flagged": 210,
+          "recall": 0.9813084112149533
+        },
+        "rl": {
+          "windows": 211,
+          "flagged": 75,
+          "recall": 0.35545023696682465
+        },
+        "ro": {
+          "windows": 212,
+          "flagged": 212,
+          "recall": 1.0
+        }
+      },
+      "recall": 0.8530805687203792,
+      "macro_recall": 0.8527771590669788,
+      "healthy_windows": 423,
+      "false_alarms": 17,
+      "false_positive_rate": 0.04018912529550828,
+      "healthy_hours": 28.203,
+      "false_alarm_bursts": 3,
+      "bursts_per_healthy_hour": 0.10637166258908627,
+      "tp": 1080,
+      "tn": 406,
+      "fp": 17,
+      "fn": 186,
+      "precision": 0.9845031905195989,
+      "f1": 0.9140922556072789
+    },
+    "extra": {
+      "windows": 208,
+      "by_run": {
+        "cf6": {
+          "windows": 208,
+          "flagged": 39,
+          "flagged_fraction": 0.1875
+        }
+      },
+      "by_fault": {
+        "cf": {
+          "windows": 208,
+          "flagged": 39,
+          "recall": 0.1875
+        }
+      },
+      "recall": 0.1875,
+      "macro_recall": 0.1875
+    },
+    "stress": {
+      "windows": 425,
+      "by_run": {
+        "normal b": {
+          "windows": 213,
+          "flagged": 20,
+          "flagged_fraction": 0.09389671361502347
+        },
+        "rl40 alt--many unsteady tests": {
+          "windows": 212,
+          "flagged": 208,
+          "flagged_fraction": 0.9811320754716981
+        }
+      },
+      "by_fault": {
+        "rl": {
+          "windows": 212,
+          "flagged": 208,
+          "recall": 0.9811320754716981
+        }
+      },
+      "recall": 0.9811320754716981,
+      "macro_recall": 0.9811320754716981,
+      "healthy_windows": 213,
+      "false_alarms": 20,
+      "false_positive_rate": 0.09389671361502347,
+      "healthy_hours": 14.200944444444445,
+      "false_alarm_bursts": 6,
+      "bursts_per_healthy_hour": 0.422507110246971,
+      "tp": 208,
+      "tn": 193,
+      "fp": 20,
+      "fn": 4,
+      "precision": 0.9122807017543859,
+      "f1": 0.9454545454545454
+    }
+  },
+  "comparison": {
+    "validation": {
+      "cf30": {
+        "n": 212,
+        "before": 212,
+        "after": 212,
+        "gained": 0,
+        "lost": 0,
+        "first_before": 1,
+        "first_after": 1
+      },
+      "fwc30": {
+        "n": 212,
+        "before": 212,
+        "after": 212,
+        "gained": 0,
+        "lost": 0,
+        "first_before": 1,
+        "first_after": 1
+      },
+      "fwe30": {
+        "n": 212,
+        "before": 212,
+        "after": 212,
+        "gained": 0,
+        "lost": 0,
+        "first_before": 1,
+        "first_after": 1
+      },
+      "nc2": {
+        "n": 211,
+        "before": 210,
+        "after": 210,
+        "gained": 0,
+        "lost": 0,
+        "first_before": 1,
+        "first_after": 1
+      },
+      "normal cf2": {
+        "n": 210,
+        "before": 0,
+        "after": 0,
+        "gained": 0,
+        "lost": 0,
+        "first_before": null,
+        "first_after": null
+      },
+      "normal r": {
+        "n": 212,
+        "before": 4,
+        "after": 4,
+        "gained": 0,
+        "lost": 0,
+        "first_before": 158,
+        "first_after": 158
+      },
+      "rl30": {
+        "n": 209,
+        "before": 202,
+        "after": 203,
+        "gained": 1,
+        "lost": 0,
+        "first_before": 6,
+        "first_after": 5
+      },
+      "ro30": {
+        "n": 212,
+        "before": 212,
+        "after": 212,
+        "gained": 0,
+        "lost": 0,
+        "first_before": 1,
+        "first_after": 1
+      }
+    },
+    "test": {
+      "cf12": {
+        "n": 209,
+        "before": 163,
+        "after": 163,
+        "gained": 0,
+        "lost": 0,
+        "first_before": 9,
+        "first_after": 9
+      },
+      "fwc10": {
+        "n": 212,
+        "before": 212,
+        "after": 212,
+        "gained": 0,
+        "lost": 0,
+        "first_before": 1,
+        "first_after": 1
+      },
+      "fwe10": {
+        "n": 208,
+        "before": 208,
+        "after": 208,
+        "gained": 0,
+        "lost": 0,
+        "first_before": 1,
+        "first_after": 1
+      },
+      "nc1": {
+        "n": 214,
+        "before": 210,
+        "after": 210,
+        "gained": 0,
+        "lost": 0,
+        "first_before": 5,
+        "first_after": 5
+      },
+      "normal": {
+        "n": 212,
+        "before": 0,
+        "after": 15,
+        "gained": 15,
+        "lost": 0,
+        "first_before": null,
+        "first_after": 20
+      },
+      "normal cf4": {
+        "n": 211,
+        "before": 0,
+        "after": 2,
+        "gained": 2,
+        "lost": 0,
+        "first_before": null,
+        "first_after": 135
+      },
+      "rl10": {
+        "n": 211,
+        "before": 75,
+        "after": 75,
+        "gained": 0,
+        "lost": 0,
+        "first_before": 8,
+        "first_after": 8
+      },
+      "ro10": {
+        "n": 212,
+        "before": 212,
+        "after": 212,
+        "gained": 0,
+        "lost": 0,
+        "first_before": 1,
+        "first_after": 1
+      }
+    },
+    "extra": {
+      "cf6": {
+        "n": 208,
+        "before": 38,
+        "after": 39,
+        "gained": 1,
+        "lost": 0,
+        "first_before": 11,
+        "first_after": 11
+      }
+    },
+    "stress": {
+      "normal b": {
+        "n": 213,
+        "before": 11,
+        "after": 20,
+        "gained": 9,
+        "lost": 0,
+        "first_before": 5,
+        "first_after": 5
+      },
+      "rl40 alt--many unsteady tests": {
+        "n": 212,
+        "before": 208,
+        "after": 208,
+        "gained": 0,
+        "lost": 0,
+        "first_before": 5,
+        "first_after": 5
+      }
+    }
+  },
+  "lock_sha256": "643b1070e8504b8d94b42e5fea1b94c59a12bd5c1c447e6cd577f0ebcfbc50ce",
+  "new_challenges": {
+    "near normal1": {
+      "n": 212,
+      "before": 65,
+      "after": 90,
+      "gained": 25,
+      "lost": 0,
+      "first_before": 8,
+      "first_after": 8
+    },
+    "near normal2": {
+      "n": 211,
+      "before": 13,
+      "after": 26,
+      "gained": 13,
+      "lost": 0,
+      "first_before": 9,
+      "first_after": 9
+    },
+    "near normal3": {
+      "n": 210,
+      "before": 181,
+      "after": 184,
+      "gained": 3,
+      "lost": 0,
+      "first_before": 6,
+      "first_after": 6
+    },
+    "normal cf3": {
+      "n": 211,
+      "before": 6,
+      "after": 6,
+      "gained": 0,
+      "lost": 0,
+      "first_before": 121,
+      "first_after": 121
+    },
+    "normal dpv": {
+      "n": 211,
+      "before": 211,
+      "after": 211,
+      "gained": 0,
+      "lost": 0,
+      "first_before": 1,
+      "first_after": 1
+    }
+  },
+  "grouped": {
+    "10": {
+      "train": [
+        "cf20",
+        "cf45",
+        "fwc20",
+        "fwc40",
+        "fwe20",
+        "fwe40",
+        "nc3",
+        "normal cf",
+        "normal cf5",
+        "normal nc",
+        "normal r1",
+        "normal1",
+        "normal2",
+        "rl20",
+        "rl30",
+        "rl40",
+        "ro20",
+        "ro40"
+      ],
+      "calibration": [
+        "normal cf2",
+        "normal eo",
+        "normal r"
+      ],
+      "test": [
+        "normal",
+        "normal cf4",
+        "normal cf6",
+        "rl10"
+      ],
+      "calibration_params": {
+        "threshold": 0.5486480855529519,
+        "center": 0.04388933969638209,
+        "high": 0.9153430594462864,
+        "mixing": 0.0
+      },
+      "cal": {
+        "windows": 634,
+        "by_run": {
+          "normal cf2": {
+            "windows": 210,
+            "flagged": 0,
+            "flagged_fraction": 0.0
+          },
+          "normal eo": {
+            "windows": 212,
+            "flagged": 2,
+            "flagged_fraction": 0.009433962264150943
+          },
+          "normal r": {
+            "windows": 212,
+            "flagged": 4,
+            "flagged_fraction": 0.018867924528301886
+          }
+        },
+        "by_fault": {},
+        "healthy_windows": 634,
+        "false_alarms": 6,
+        "false_positive_rate": 0.00946372239747634,
+        "healthy_hours": 42.27163888888889,
+        "false_alarm_bursts": 2,
+        "bursts_per_healthy_hour": 0.047313046112477566
+      },
+      "new": {
+        "windows": 846,
+        "by_run": {
+          "normal": {
+            "windows": 212,
+            "flagged": 14,
+            "flagged_fraction": 0.0660377358490566
+          },
+          "normal cf4": {
+            "windows": 211,
+            "flagged": 0,
+            "flagged_fraction": 0.0
+          },
+          "normal cf6": {
+            "windows": 212,
+            "flagged": 3,
+            "flagged_fraction": 0.014150943396226415
+          },
+          "rl10": {
+            "windows": 211,
+            "flagged": 73,
+            "flagged_fraction": 0.3459715639810427
+          }
+        },
+        "by_fault": {
+          "rl": {
+            "windows": 211,
+            "flagged": 73,
+            "recall": 0.3459715639810427
+          }
+        },
+        "recall": 0.3459715639810427,
+        "macro_recall": 0.3459715639810427,
+        "healthy_windows": 635,
+        "false_alarms": 17,
+        "false_positive_rate": 0.026771653543307086,
+        "healthy_hours": 42.33811111111111,
+        "false_alarm_bursts": 4,
+        "bursts_per_healthy_hour": 0.09447752615846505,
+        "tp": 73,
+        "tn": 618,
+        "fp": 17,
+        "fn": 138,
+        "precision": 0.8111111111111111,
+        "f1": 0.4850498338870432
+      },
+      "paired": {
+        "normal": {
+          "n": 212,
+          "before": 0,
+          "after": 14,
+          "gained": 14,
+          "lost": 0,
+          "first_before": null,
+          "first_after": 20
+        },
+        "normal cf4": {
+          "n": 211,
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_before": null,
+          "first_after": null
+        },
+        "normal cf6": {
+          "n": 212,
+          "before": 0,
+          "after": 3,
+          "gained": 3,
+          "lost": 0,
+          "first_before": null,
+          "first_after": 112
+        },
+        "rl10": {
+          "n": 211,
+          "before": 72,
+          "after": 73,
+          "gained": 1,
+          "lost": 0,
+          "first_before": 8,
+          "first_after": 8
+        }
+      }
+    },
+    "20": {
+      "train": [
+        "cf20",
+        "cf45",
+        "fwc20",
+        "fwc40",
+        "fwe20",
+        "fwe40",
+        "nc3",
+        "normal",
+        "normal cf",
+        "normal cf4",
+        "normal cf5",
+        "normal cf6",
+        "normal2",
+        "rl10",
+        "rl30",
+        "rl40",
+        "ro20",
+        "ro40"
+      ],
+      "calibration": [
+        "normal nc",
+        "normal r1",
+        "normal1"
+      ],
+      "test": [
+        "normal cf2",
+        "normal eo",
+        "normal r",
+        "rl20"
+      ],
+      "calibration_params": {
+        "threshold": 0.6874895668082059,
+        "center": 0.08768692349839785,
+        "high": 1.0664226161432941,
+        "mixing": 0.0
+      },
+      "cal": {
+        "windows": 632,
+        "by_run": {
+          "normal nc": {
+            "windows": 212,
+            "flagged": 0,
+            "flagged_fraction": 0.0
+          },
+          "normal r1": {
+            "windows": 208,
+            "flagged": 6,
+            "flagged_fraction": 0.028846153846153848
+          },
+          "normal1": {
+            "windows": 212,
+            "flagged": 0,
+            "flagged_fraction": 0.0
+          }
+        },
+        "by_fault": {},
+        "healthy_windows": 632,
+        "false_alarms": 6,
+        "false_positive_rate": 0.00949367088607595,
+        "healthy_hours": 42.13838888888889,
+        "false_alarm_bursts": 2,
+        "bursts_per_healthy_hour": 0.04746265941191128
+      },
+      "new": {
+        "windows": 846,
+        "by_run": {
+          "normal cf2": {
+            "windows": 210,
+            "flagged": 0,
+            "flagged_fraction": 0.0
+          },
+          "normal eo": {
+            "windows": 212,
+            "flagged": 0,
+            "flagged_fraction": 0.0
+          },
+          "normal r": {
+            "windows": 212,
+            "flagged": 144,
+            "flagged_fraction": 0.6792452830188679
+          },
+          "rl20": {
+            "windows": 212,
+            "flagged": 83,
+            "flagged_fraction": 0.3915094339622642
+          }
+        },
+        "by_fault": {
+          "rl": {
+            "windows": 212,
+            "flagged": 83,
+            "recall": 0.3915094339622642
+          }
+        },
+        "recall": 0.3915094339622642,
+        "macro_recall": 0.3915094339622642,
+        "healthy_windows": 634,
+        "false_alarms": 144,
+        "false_positive_rate": 0.22712933753943218,
+        "healthy_hours": 42.27163888888889,
+        "false_alarm_bursts": 7,
+        "bursts_per_healthy_hour": 0.1655956613936715,
+        "tp": 83,
+        "tn": 490,
+        "fp": 144,
+        "fn": 129,
+        "precision": 0.3656387665198238,
+        "f1": 0.37813211845102507
+      },
+      "paired": {
+        "normal cf2": {
+          "n": 210,
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_before": null,
+          "first_after": null
+        },
+        "normal eo": {
+          "n": 212,
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_before": null,
+          "first_after": null
+        },
+        "normal r": {
+          "n": 212,
+          "before": 144,
+          "after": 144,
+          "gained": 0,
+          "lost": 0,
+          "first_before": 25,
+          "first_after": 25
+        },
+        "rl20": {
+          "n": 212,
+          "before": 58,
+          "after": 83,
+          "gained": 25,
+          "lost": 0,
+          "first_before": 34,
+          "first_after": 31
+        }
+      }
+    },
+    "30": {
+      "train": [
+        "cf20",
+        "cf45",
+        "fwc20",
+        "fwc40",
+        "fwe20",
+        "fwe40",
+        "nc3",
+        "normal",
+        "normal cf2",
+        "normal cf4",
+        "normal cf6",
+        "normal eo",
+        "normal r",
+        "rl10",
+        "rl20",
+        "rl40",
+        "ro20",
+        "ro40"
+      ],
+      "calibration": [
+        "normal cf",
+        "normal cf5",
+        "normal2"
+      ],
+      "test": [
+        "normal nc",
+        "normal r1",
+        "normal1",
+        "rl30"
+      ],
+      "calibration_params": {
+        "threshold": 0.5830946310177199,
+        "center": 0.014440932408355103,
+        "high": 1.1890060507487539,
+        "mixing": 0.0
+      },
+      "cal": {
+        "windows": 636,
+        "by_run": {
+          "normal cf": {
+            "windows": 212,
+            "flagged": 6,
+            "flagged_fraction": 0.02830188679245283
+          },
+          "normal cf5": {
+            "windows": 212,
+            "flagged": 0,
+            "flagged_fraction": 0.0
+          },
+          "normal2": {
+            "windows": 212,
+            "flagged": 0,
+            "flagged_fraction": 0.0
+          }
+        },
+        "by_fault": {},
+        "healthy_windows": 636,
+        "false_alarms": 6,
+        "false_positive_rate": 0.009433962264150943,
+        "healthy_hours": 42.40519444444444,
+        "false_alarm_bursts": 2,
+        "bursts_per_healthy_hour": 0.047164033232301866
+      },
+      "new": {
+        "windows": 841,
+        "by_run": {
+          "normal nc": {
+            "windows": 212,
+            "flagged": 0,
+            "flagged_fraction": 0.0
+          },
+          "normal r1": {
+            "windows": 208,
+            "flagged": 29,
+            "flagged_fraction": 0.13942307692307693
+          },
+          "normal1": {
+            "windows": 212,
+            "flagged": 0,
+            "flagged_fraction": 0.0
+          },
+          "rl30": {
+            "windows": 209,
+            "flagged": 200,
+            "flagged_fraction": 0.9569377990430622
+          }
+        },
+        "by_fault": {
+          "rl": {
+            "windows": 209,
+            "flagged": 200,
+            "recall": 0.9569377990430622
+          }
+        },
+        "recall": 0.9569377990430622,
+        "macro_recall": 0.9569377990430622,
+        "healthy_windows": 632,
+        "false_alarms": 29,
+        "false_positive_rate": 0.04588607594936709,
+        "healthy_hours": 42.13838888888889,
+        "false_alarm_bursts": 4,
+        "bursts_per_healthy_hour": 0.09492531882382256,
+        "tp": 200,
+        "tn": 603,
+        "fp": 29,
+        "fn": 9,
+        "precision": 0.8733624454148472,
+        "f1": 0.91324200913242
+      },
+      "paired": {
+        "normal nc": {
+          "n": 212,
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_before": null,
+          "first_after": null
+        },
+        "normal r1": {
+          "n": 208,
+          "before": 29,
+          "after": 29,
+          "gained": 0,
+          "lost": 0,
+          "first_before": 4,
+          "first_after": 4
+        },
+        "normal1": {
+          "n": 212,
+          "before": 0,
+          "after": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_before": null,
+          "first_after": null
+        },
+        "rl30": {
+          "n": 209,
+          "before": 200,
+          "after": 200,
+          "gained": 0,
+          "lost": 0,
+          "first_before": 6,
+          "first_after": 6
+        }
+      }
+    },
+    "40": {
+      "train": [
+        "cf20",
+        "cf45",
+        "fwc20",
+        "fwc40",
+        "fwe20",
+        "fwe40",
+        "nc3",
+        "normal cf2",
+        "normal eo",
+        "normal nc",
+        "normal r",
+        "normal r1",
+        "normal1",
+        "rl10",
+        "rl20",
+        "rl30",
+        "ro20",
+        "ro40"
+      ],
+      "calibration": [
+        "normal",
+        "normal cf4",
+        "normal cf6"
+      ],
+      "test": [
+        "normal cf",
+        "normal cf5",
+        "normal2",
+        "rl40",
+        "rl40 alt--many unsteady tests"
+      ],
+      "calibration_params": {
+        "threshold": 0.4360358787456054,
+        "center": 0.02208898715727206,
+        "high": 1.2896360584297364,
+        "mixing": 0.0
+      },
+      "cal": {
+        "windows": 635,
+        "by_run": {
+          "normal": {
+            "windows": 212,
+            "flagged": 6,
+            "flagged_fraction": 0.02830188679245283
+          },
+          "normal cf4": {
+            "windows": 211,
+            "flagged": 0,
+            "flagged_fraction": 0.0
+          },
+          "normal cf6": {
+            "windows": 212,
+            "flagged": 0,
+            "flagged_fraction": 0.0
+          }
+        },
+        "by_fault": {},
+        "healthy_windows": 635,
+        "false_alarms": 6,
+        "false_positive_rate": 0.009448818897637795,
+        "healthy_hours": 42.33811111111111,
+        "false_alarm_bursts": 2,
+        "bursts_per_healthy_hour": 0.047238763079232526
+      },
+      "new": {
+        "windows": 1053,
+        "by_run": {
+          "normal cf": {
+            "windows": 212,
+            "flagged": 52,
+            "flagged_fraction": 0.24528301886792453
+          },
+          "normal cf5": {
+            "windows": 212,
+            "flagged": 2,
+            "flagged_fraction": 0.009433962264150943
+          },
+          "normal2": {
+            "windows": 212,
+            "flagged": 27,
+            "flagged_fraction": 0.12735849056603774
+          },
+          "rl40": {
+            "windows": 205,
+            "flagged": 201,
+            "flagged_fraction": 0.9804878048780488
+          },
+          "rl40 alt--many unsteady tests": {
+            "windows": 212,
+            "flagged": 209,
+            "flagged_fraction": 0.9858490566037735
+          }
+        },
+        "by_fault": {
+          "rl": {
+            "windows": 417,
+            "flagged": 410,
+            "recall": 0.9832134292565947
+          }
+        },
+        "recall": 0.9832134292565947,
+        "macro_recall": 0.9832134292565947,
+        "healthy_windows": 636,
+        "false_alarms": 81,
+        "false_positive_rate": 0.12735849056603774,
+        "healthy_hours": 42.40519444444444,
+        "false_alarm_bursts": 14,
+        "bursts_per_healthy_hour": 0.33014823262611304,
+        "tp": 410,
+        "tn": 555,
+        "fp": 81,
+        "fn": 7,
+        "precision": 0.835030549898167,
+        "f1": 0.9030837004405287
+      },
+      "paired": {
+        "normal cf": {
+          "n": 212,
+          "before": 52,
+          "after": 52,
+          "gained": 0,
+          "lost": 0,
+          "first_before": 1,
+          "first_after": 1
+        },
+        "normal cf5": {
+          "n": 212,
+          "before": 2,
+          "after": 2,
+          "gained": 0,
+          "lost": 0,
+          "first_before": 146,
+          "first_after": 146
+        },
+        "normal2": {
+          "n": 212,
+          "before": 27,
+          "after": 27,
+          "gained": 0,
+          "lost": 0,
+          "first_before": 17,
+          "first_after": 17
+        },
+        "rl40": {
+          "n": 205,
+          "before": 201,
+          "after": 201,
+          "gained": 0,
+          "lost": 0,
+          "first_before": 4,
+          "first_after": 4
+        },
+        "rl40 alt--many unsteady tests": {
+          "n": 212,
+          "before": 209,
+          "after": 209,
+          "gained": 0,
+          "lost": 0,
+          "first_before": 4,
+          "first_after": 4
+        }
+      }
+    }
+  }
+}

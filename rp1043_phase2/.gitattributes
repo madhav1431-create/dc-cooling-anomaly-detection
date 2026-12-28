@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+dashboard/ChillerScope.html -diff
+dashboard/viewer/dist/runs.json -diff

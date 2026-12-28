@@ -1,0 +1,115 @@
+{
+  "source": "https://www.nist.gov/el/beed/intelligent-buildings-agents-project/data/sample-experimental-thermal-storage-data",
+  "files": {
+    "scaleddata.csv": {
+      "url": "https://www.nist.gov/system/files/documents/2017/11/09/scaleddata.csv",
+      "bytes": 12025914,
+      "sha256": "13907372096e8a5d494465ee879f1980c3442edb23cea81b83b29630588477ad"
+    },
+    "metadata.csv": {
+      "url": "https://www.nist.gov/system/files/documents/2017/11/09/metadata.csv",
+      "bytes": 28091,
+      "sha256": "9c4b0e42921b551207afc2538c520901ca1897f32d26288956717f1e84d5012d"
+    }
+  },
+  "code_sha256": "c7f666c3cdac0b9eee017762512152bb312bbe8f4d68c9f72cd2ad4cc4285f43",
+  "equipment": "NIST IBAL water-cooled Chiller 2, 36 kW cooling, R-410A scroll, 30% propylene glycol",
+  "experiment": "Ice storage charging over two days with an intervening shutdown",
+  "columns": {
+    "ch2_e_out_rtd": {
+      "unit": "F",
+      "use": "Evaporator outlet glycol temperature, used for the change tag"
+    },
+    "ch2_on": {
+      "unit": "V",
+      "use": "Binary enable command, used together with electrical power"
+    },
+    "ch2_power": {
+      "unit": "W",
+      "use": "Chiller electrical input, used to exclude standby"
+    },
+    "ch2_c_out_rtd": {
+      "unit": "F",
+      "use": "Condenser outlet water temperature, unused"
+    },
+    "ch2_f_c": {
+      "unit": "gpm",
+      "use": "Condenser flow, unused"
+    },
+    "ch2_f_e": {
+      "unit": "gpm",
+      "use": "Evaporator flow, unused"
+    }
+  },
+  "protocol": {
+    "clock": "date and time columns in recorded order. Every 10 s. Reset on date change or gap.",
+    "eligibility": "ch2_on == 1 and ch2_power >= 1000 W. Reset on all other samples.",
+    "observed_maximum_disabled_W": 188.490827,
+    "observed_minimum_running_W": 7834.922,
+    "windows": "24 nonoverlapping eligible readings per window. A partial tail is discarded.",
+    "tag": "Outlet temperature population SD > 0.8 F OR absolute change in consecutive window means > 0.8 F.",
+    "starts": "First complete window after each start uses SD alone. First windows are included in total."
+  },
+  "by_day": {
+    "2017-10-20": {
+      "observations": 3121,
+      "off": 22,
+      "standby": 4,
+      "running": 3095,
+      "starts": 1,
+      "gaps": 0,
+      "windows": 128,
+      "first_windows": 1,
+      "first_tagged": 1,
+      "within_only": 1,
+      "between_only": 17,
+      "both": 0,
+      "tagged": 18,
+      "later_tagged": 17,
+      "later_windows": 127,
+      "unused_tail_samples": 23
+    },
+    "2017-10-25": {
+      "observations": 3543,
+      "off": 34,
+      "standby": 4,
+      "running": 3505,
+      "starts": 1,
+      "gaps": 0,
+      "windows": 146,
+      "first_windows": 1,
+      "first_tagged": 1,
+      "within_only": 1,
+      "between_only": 1,
+      "both": 1,
+      "tagged": 3,
+      "later_tagged": 2,
+      "later_windows": 145,
+      "unused_tail_samples": 1
+    }
+  },
+  "total": {
+    "observations": 6664,
+    "off": 56,
+    "standby": 8,
+    "running": 6600,
+    "starts": 2,
+    "gaps": 0,
+    "windows": 274,
+    "first_windows": 2,
+    "first_tagged": 2,
+    "within_only": 2,
+    "between_only": 18,
+    "both": 1,
+    "tagged": 21,
+    "later_tagged": 19,
+    "later_windows": 272,
+    "unused_tail_samples": 24
+  },
+  "limits": [
+    "A change tag measures temperature movement. It is not a fault prediction.",
+    "The tests have no confirmed healthy or undercharge labels. No false alarm or detection rate is estimated.",
+    "Required refrigerant-side inputs are missing. No RP-1043 model was run or calibrated on these data.",
+    "Two operating days of one ice storage experiment do not provide independent fault replications."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "choice": "4/deviation/0.3/0.0",
+  "calibration": {
+    "threshold": 0.48365208598298726,
+    "center": -0.026109185262516106,
+    "high": 0.9727411710817822,
+    "mixing": 0.0
+  },
+  "columns": [
+    "TEI",
+    "TEO",
+    "TCI",
+    "TCO",
+    "PRE",
+    "PRC",
+    "kW",
+    "FWC",
+    "FWE",
+    "TRC_sub",
+    "TEA",
+    "TCA",
+    "TRE",
+    "TRC",
+    "Tsh_suc",
+    "Tsh_dis",
+    "T_suc",
+    "TR_dis",
+    "TWEI",
+    "TWEO",
+    "TWCI",
+    "TWCO",
+    "Amps"
+  ],
+  "challenge": [
+    "near normal1",
+    "near normal2",
+    "near normal3",
+    "normal cf3",
+    "normal dpv"
+  ],
+  "held_levels": [
+    10,
+    20,
+    30,
+    40
+  ],
+  "candidates": 72,
+  "eligible": 33,
+  "purpose": "exploratory pressure-conditioned comparison after previous benchmark",
+  "hashes": {
+    "experiments/rp1043-leakage/pressure/development.json": "30a3b5c8fa76b58befdc466dc674747192b583900a6225ddc085673530b3206c",
+    "experiments/rp1043-leakage/pressure/reference.joblib": "1ba071c4d15db032e60a479a6082fca60a884b97815516c89ede2de91c2b1215",
+    "leakage/pressure.py": "7dd7f19f2341775d31e574207388297cf1e0030e452a48e80dda9280114b7558",
+    "leakage/develop.py": "c9efa441d93c336fa2a9dc43336c25b61655c1b7a15787d4f13272e372687ca3",
+    "leakage/signals.py": "7900c8f12492118ace75d99d4dab912252214c6f805585266a15cd5b8ac6ee09",
+    "leakage/validate.py": "0118e3288b0f1ba2aa6234bd029ad487e3efbb89a22444c7468dc6e2b7d14d04",
+    "experiments/rp1043-leakage/detector/locked.json": "fc92a38945dd6a20e204d93abff7c32654d653e65bebfdea5e094c7f269992c8",
+    "experiments/rp1043-charge-followup/locked.json": "be26382e7312614d5f5039e18e0c25c999b94b60d6412e4083cf2071e518ab17",
+    "experiments/rp1043-charge-followup/detector.joblib": "8637e538ad8447f5219427cc81f97ad41affa585fb3610e8e3830144d08a8aba"
+  }
+}

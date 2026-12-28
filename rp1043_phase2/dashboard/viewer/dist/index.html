@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChillerScope · RP-1043 monitor</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="diagnosis.css">
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#monitor" aria-label="ChillerScope monitor"><img src="logo.svg" alt="">ChillerScope</a>
+  <nav aria-label="Main navigation">
+   <a href="#monitor" data-tab="monitor"><i data-icon="layout-dashboard"></i>Monitor</a>
+   <a href="#log" data-tab="log"><i data-icon="bell"></i>Alarm log</a>
+   <a href="#performance" data-tab="performance"><i data-icon="chart-no-axes-combined"></i>Performance</a>
+  </nav>
+  <div class="meta"><span><i data-icon="database"></i>ASHRAE RP-1043</span><button class="help" title="How the detector works" aria-label="How the detector works" data-action="help"><i data-icon="circle-question-mark"></i></button></div>
+ </div>
+</header>
+<main class="wrap" id="main"><div class="load" role="status">Loading recorded chiller measurements…</div></main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status"></div>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+<script src="diagnosis.js"></script>
+<script src="actions.js"></script>
+</body>
+</html>

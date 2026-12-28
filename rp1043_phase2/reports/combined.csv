@@ -1,0 +1,115 @@
+split,run,condition,model,windows,confirmed,correct_top,correct_names,wrong_names,uncertain
+test,cf12,cf,Combined,209,145,136,110,0,35
+test,cf12,cf,Random Forest,209,145,109,53,0,92
+test,cf12,cf,Extra Trees,209,145,110,59,0,86
+test,cf12,cf,XGBoost,209,145,137,104,0,41
+test,cf12,cf,LSTM,209,145,48,30,0,115
+test,cf12,cf,Thermal specialist,209,145,166,115,0,30
+test,fwc10,fwc,Combined,212,212,211,178,0,34
+test,fwc10,fwc,Random Forest,212,212,212,197,0,15
+test,fwc10,fwc,Extra Trees,212,212,211,178,0,34
+test,fwc10,fwc,XGBoost,212,212,212,209,0,3
+test,fwc10,fwc,LSTM,212,212,212,210,0,2
+test,fwc10,fwc,Thermal specialist,212,212,212,212,0,0
+test,fwe10,fwe,Combined,208,208,206,203,0,5
+test,fwe10,fwe,Random Forest,208,208,207,200,0,8
+test,fwe10,fwe,Extra Trees,208,208,206,203,0,5
+test,fwe10,fwe,XGBoost,208,208,208,208,0,0
+test,fwe10,fwe,LSTM,208,208,204,203,0,5
+test,fwe10,fwe,Thermal specialist,208,208,207,206,0,2
+test,nc1,nc,Combined,214,208,198,179,0,29
+test,nc1,nc,Random Forest,214,208,163,152,33,23
+test,nc1,nc,Extra Trees,214,208,198,179,0,29
+test,nc1,nc,XGBoost,214,208,167,157,20,31
+test,nc1,nc,LSTM,214,208,213,208,0,0
+test,nc1,nc,Thermal specialist,214,208,197,179,2,27
+test,normal,normal,Combined,212,0,212,0,0,0
+test,normal,normal,Random Forest,212,0,212,0,0,0
+test,normal,normal,Extra Trees,212,0,212,0,0,0
+test,normal,normal,XGBoost,212,0,206,0,0,0
+test,normal,normal,LSTM,212,0,204,0,0,0
+test,normal,normal,Thermal specialist,212,0,211,0,0,0
+test,normal cf4,normal,Combined,211,0,210,0,0,0
+test,normal cf4,normal,Random Forest,211,0,209,0,0,0
+test,normal cf4,normal,Extra Trees,211,0,210,0,0,0
+test,normal cf4,normal,XGBoost,211,0,211,0,0,0
+test,normal cf4,normal,LSTM,211,0,209,0,0,0
+test,normal cf4,normal,Thermal specialist,211,0,210,0,0,0
+test,rl10,rl,Combined,211,75,92,53,0,22
+test,rl10,rl,Random Forest,211,75,68,28,8,39
+test,rl10,rl,Extra Trees,211,75,36,24,0,51
+test,rl10,rl,XGBoost,211,75,110,53,9,13
+test,rl10,rl,LSTM,211,75,104,55,9,11
+test,rl10,rl,Thermal specialist,211,75,52,35,12,28
+test,ro10,ro,Combined,212,210,199,193,0,17
+test,ro10,ro,Random Forest,212,210,200,195,0,15
+test,ro10,ro,Extra Trees,212,210,199,193,0,17
+test,ro10,ro,XGBoost,212,210,174,163,0,47
+test,ro10,ro,LSTM,212,210,202,199,7,4
+test,ro10,ro,Thermal specialist,212,210,193,193,3,14
+stress,normal b,normal,Combined,213,4,135,0,4,0
+stress,normal b,normal,Random Forest,213,4,146,0,4,0
+stress,normal b,normal,Extra Trees,213,4,165,0,4,0
+stress,normal b,normal,XGBoost,213,4,152,0,4,0
+stress,normal b,normal,LSTM,213,4,138,0,4,0
+stress,normal b,normal,Thermal specialist,213,4,98,0,4,0
+stress,rl40 alt--many unsteady tests,rl,Combined,212,206,210,206,0,0
+stress,rl40 alt--many unsteady tests,rl,Random Forest,212,206,211,203,0,3
+stress,rl40 alt--many unsteady tests,rl,Extra Trees,212,206,209,206,0,0
+stress,rl40 alt--many unsteady tests,rl,XGBoost,212,206,210,206,0,0
+stress,rl40 alt--many unsteady tests,rl,LSTM,212,206,211,206,0,0
+stress,rl40 alt--many unsteady tests,rl,Thermal specialist,212,206,208,206,0,0
+extra,cf6,cf,Combined,208,30,14,5,0,25
+extra,cf6,cf,Random Forest,208,30,8,2,0,28
+extra,cf6,cf,Extra Trees,208,30,9,2,0,28
+extra,cf6,cf,XGBoost,208,30,26,4,0,26
+extra,cf6,cf,LSTM,208,30,5,2,0,28
+extra,cf6,cf,Thermal specialist,208,30,29,9,0,21
+validation,cf30,cf,Combined,212,210,212,210,0,0
+validation,cf30,cf,Random Forest,212,210,212,209,0,1
+validation,cf30,cf,Extra Trees,212,210,212,209,0,1
+validation,cf30,cf,XGBoost,212,210,211,210,0,0
+validation,cf30,cf,LSTM,212,210,211,210,0,0
+validation,cf30,cf,Thermal specialist,212,210,211,208,1,1
+validation,fwc30,fwc,Combined,212,212,212,207,0,5
+validation,fwc30,fwc,Random Forest,212,212,211,209,0,3
+validation,fwc30,fwc,Extra Trees,212,212,212,207,0,5
+validation,fwc30,fwc,XGBoost,212,212,212,212,0,0
+validation,fwc30,fwc,LSTM,212,212,212,212,0,0
+validation,fwc30,fwc,Thermal specialist,212,212,212,212,0,0
+validation,fwe30,fwe,Combined,212,212,212,211,0,1
+validation,fwe30,fwe,Random Forest,212,212,212,211,0,1
+validation,fwe30,fwe,Extra Trees,212,212,212,211,0,1
+validation,fwe30,fwe,XGBoost,212,212,212,212,0,0
+validation,fwe30,fwe,LSTM,212,212,211,211,1,0
+validation,fwe30,fwe,Thermal specialist,212,212,212,212,0,0
+validation,nc2,nc,Combined,211,204,204,192,0,12
+validation,nc2,nc,Random Forest,211,204,170,160,21,23
+validation,nc2,nc,Extra Trees,211,204,204,192,0,12
+validation,nc2,nc,XGBoost,211,204,168,149,17,38
+validation,nc2,nc,LSTM,211,204,211,204,0,0
+validation,nc2,nc,Thermal specialist,211,204,205,197,1,6
+validation,normal cf2,normal,Combined,210,0,207,0,0,0
+validation,normal cf2,normal,Random Forest,210,0,207,0,0,0
+validation,normal cf2,normal,Extra Trees,210,0,209,0,0,0
+validation,normal cf2,normal,XGBoost,210,0,209,0,0,0
+validation,normal cf2,normal,LSTM,210,0,195,0,0,0
+validation,normal cf2,normal,Thermal specialist,210,0,207,0,0,0
+validation,normal r,normal,Combined,212,4,200,0,3,1
+validation,normal r,normal,Random Forest,212,4,190,0,3,1
+validation,normal r,normal,Extra Trees,212,4,200,0,3,1
+validation,normal r,normal,XGBoost,212,4,191,0,4,0
+validation,normal r,normal,LSTM,212,4,165,0,4,0
+validation,normal r,normal,Thermal specialist,212,4,204,0,3,1
+validation,rl30,rl,Combined,209,197,204,197,0,0
+validation,rl30,rl,Random Forest,209,197,204,197,0,0
+validation,rl30,rl,Extra Trees,209,197,199,191,0,6
+validation,rl30,rl,XGBoost,209,197,203,196,0,1
+validation,rl30,rl,LSTM,209,197,207,197,0,0
+validation,rl30,rl,Thermal specialist,209,197,193,188,0,9
+validation,ro30,ro,Combined,212,210,210,209,0,1
+validation,ro30,ro,Random Forest,212,210,211,209,0,1
+validation,ro30,ro,Extra Trees,212,210,210,209,0,1
+validation,ro30,ro,XGBoost,212,210,211,210,0,0
+validation,ro30,ro,LSTM,212,210,210,210,0,0
+validation,ro30,ro,Thermal specialist,212,210,210,209,0,1

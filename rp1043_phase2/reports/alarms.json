@@ -1,0 +1,219 @@
+{
+  "windows": {
+    "grouped_healthy": 2537,
+    "grouped_changing_healthy": 1054,
+    "grouped_undercharge": 1049,
+    "reversed_healthy": 213,
+    "test_faults": 1266,
+    "test_healthy": 423,
+    "test_undercharge_10": 211,
+    "test_fouling_12": 209,
+    "extra_fouling_6": 208
+  },
+  "methods": {
+    "warning": {
+      "grouped_healthy_flags": 254,
+      "grouped_healthy_episodes": 25,
+      "grouped_changing_healthy_flags": 118,
+      "grouped_undercharge": 740,
+      "reversed_flags": 11,
+      "reversed_episodes": 4,
+      "test_healthy_flags": 0,
+      "test_faults": 1080,
+      "test_undercharge_10": 75,
+      "test_fouling_12": 163,
+      "extra_fouling_6": 38
+    },
+    "transition_confirmed": {
+      "grouped_healthy_flags": 241,
+      "grouped_healthy_episodes": 24,
+      "grouped_changing_healthy_flags": 107,
+      "grouped_undercharge": 725,
+      "reversed_flags": 7,
+      "reversed_episodes": 2,
+      "test_healthy_flags": 0,
+      "test_faults": 1067,
+      "test_undercharge_10": 75,
+      "test_fouling_12": 154,
+      "extra_fouling_6": 36
+    },
+    "gap": {
+      "grouped_healthy_flags": 235,
+      "grouped_healthy_episodes": 23,
+      "grouped_changing_healthy_flags": 105,
+      "grouped_undercharge": 723,
+      "reversed_flags": 4,
+      "reversed_episodes": 1,
+      "test_healthy_flags": 0,
+      "test_faults": 1058,
+      "test_undercharge_10": 75,
+      "test_fouling_12": 145,
+      "extra_fouling_6": 30
+    },
+    "range_confirmed": {
+      "grouped_healthy_flags": 157,
+      "grouped_healthy_episodes": 8,
+      "grouped_changing_healthy_flags": 69,
+      "grouped_undercharge": 719,
+      "reversed_flags": 5,
+      "reversed_episodes": 1,
+      "test_healthy_flags": 0,
+      "test_faults": 1050,
+      "test_undercharge_10": 67,
+      "test_fouling_12": 145,
+      "extra_fouling_6": 25
+    },
+    "majority": {
+      "grouped_healthy_flags": 214,
+      "grouped_healthy_episodes": 5,
+      "grouped_changing_healthy_flags": 92,
+      "grouped_undercharge": 738,
+      "reversed_flags": 8,
+      "reversed_episodes": 2,
+      "test_healthy_flags": 0,
+      "test_faults": 1039,
+      "test_undercharge_10": 62,
+      "test_fouling_12": 146,
+      "extra_fouling_6": 15
+    },
+    "combined": {
+      "grouped_healthy_flags": 210,
+      "grouped_healthy_episodes": 5,
+      "grouped_changing_healthy_flags": 89,
+      "grouped_undercharge": 725,
+      "reversed_flags": 4,
+      "reversed_episodes": 1,
+      "test_healthy_flags": 0,
+      "test_faults": 1015,
+      "test_undercharge_10": 62,
+      "test_fouling_12": 128,
+      "extra_fouling_6": 11
+    }
+  },
+  "labels": {
+    "warning": "Original warnings",
+    "transition_confirmed": "Wait during changes",
+    "gap": "Wait after gaps too",
+    "range_confirmed": "Require stronger evidence",
+    "majority": "Model vote",
+    "combined": "Vote and wait"
+  },
+  "healthy_breakdown": {
+    "test": {
+      "changing": {
+        "windows": 164,
+        "warning": 0,
+        "transition_confirmed": 0,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 0,
+        "combined": 0
+      },
+      "start_without_change": {
+        "windows": 2,
+        "warning": 0,
+        "transition_confirmed": 0,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 0,
+        "combined": 0
+      },
+      "other": {
+        "windows": 257,
+        "warning": 0,
+        "transition_confirmed": 0,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 0,
+        "combined": 0
+      }
+    },
+    "stress": {
+      "changing": {
+        "windows": 89,
+        "warning": 5,
+        "transition_confirmed": 1,
+        "range_confirmed": 1,
+        "gap": 1,
+        "majority": 3,
+        "combined": 1
+      },
+      "start_without_change": {
+        "windows": 8,
+        "warning": 2,
+        "transition_confirmed": 2,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 1,
+        "combined": 0
+      },
+      "other": {
+        "windows": 116,
+        "warning": 4,
+        "transition_confirmed": 4,
+        "range_confirmed": 4,
+        "gap": 3,
+        "majority": 4,
+        "combined": 3
+      }
+    },
+    "extra": {
+      "changing": {
+        "windows": 0,
+        "warning": 0,
+        "transition_confirmed": 0,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 0,
+        "combined": 0
+      },
+      "start_without_change": {
+        "windows": 0,
+        "warning": 0,
+        "transition_confirmed": 0,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 0,
+        "combined": 0
+      },
+      "other": {
+        "windows": 0,
+        "warning": 0,
+        "transition_confirmed": 0,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 0,
+        "combined": 0
+      }
+    },
+    "grouped": {
+      "changing": {
+        "windows": 1054,
+        "warning": 118,
+        "transition_confirmed": 107,
+        "range_confirmed": 69,
+        "gap": 105,
+        "majority": 92,
+        "combined": 89
+      },
+      "start_without_change": {
+        "windows": 13,
+        "warning": 3,
+        "transition_confirmed": 3,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 1,
+        "combined": 0
+      },
+      "other": {
+        "windows": 1470,
+        "warning": 133,
+        "transition_confirmed": 131,
+        "range_confirmed": 88,
+        "gap": 130,
+        "majority": 121,
+        "combined": 121
+      }
+    }
+  }
+}

@@ -1,0 +1,1228 @@
+{
+  "checked_windows": 6963,
+  "healthy": {
+    "test": {
+      "changing": {
+        "windows": 164,
+        "warning": 0,
+        "transition_confirmed": 0,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 0,
+        "combined": 0
+      },
+      "start_without_change": {
+        "windows": 2,
+        "warning": 0,
+        "transition_confirmed": 0,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 0,
+        "combined": 0
+      },
+      "other": {
+        "windows": 257,
+        "warning": 0,
+        "transition_confirmed": 0,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 0,
+        "combined": 0
+      }
+    },
+    "stress": {
+      "changing": {
+        "windows": 89,
+        "warning": 5,
+        "transition_confirmed": 1,
+        "range_confirmed": 1,
+        "gap": 1,
+        "majority": 3,
+        "combined": 1
+      },
+      "start_without_change": {
+        "windows": 8,
+        "warning": 2,
+        "transition_confirmed": 2,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 1,
+        "combined": 0
+      },
+      "other": {
+        "windows": 116,
+        "warning": 4,
+        "transition_confirmed": 4,
+        "range_confirmed": 4,
+        "gap": 3,
+        "majority": 4,
+        "combined": 3
+      }
+    },
+    "extra": {
+      "changing": {
+        "windows": 0,
+        "warning": 0,
+        "transition_confirmed": 0,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 0,
+        "combined": 0
+      },
+      "start_without_change": {
+        "windows": 0,
+        "warning": 0,
+        "transition_confirmed": 0,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 0,
+        "combined": 0
+      },
+      "other": {
+        "windows": 0,
+        "warning": 0,
+        "transition_confirmed": 0,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 0,
+        "combined": 0
+      }
+    },
+    "grouped": {
+      "changing": {
+        "windows": 1054,
+        "warning": 118,
+        "transition_confirmed": 107,
+        "range_confirmed": 69,
+        "gap": 105,
+        "majority": 92,
+        "combined": 89
+      },
+      "start_without_change": {
+        "windows": 13,
+        "warning": 3,
+        "transition_confirmed": 3,
+        "range_confirmed": 0,
+        "gap": 0,
+        "majority": 1,
+        "combined": 0
+      },
+      "other": {
+        "windows": 1470,
+        "warning": 133,
+        "transition_confirmed": 131,
+        "range_confirmed": 88,
+        "gap": 130,
+        "majority": 121,
+        "combined": 121
+      }
+    }
+  },
+  "per_run": {
+    "test": {
+      "cf12": {
+        "windows": 209,
+        "warning": {
+          "windows": 163,
+          "episodes": 15,
+          "first": 9
+        },
+        "transition_confirmed": {
+          "windows": 154,
+          "episodes": 14,
+          "first": 9
+        },
+        "range_confirmed": {
+          "windows": 145,
+          "episodes": 11,
+          "first": 10
+        },
+        "gap": {
+          "windows": 145,
+          "episodes": 13,
+          "first": 9
+        },
+        "majority": {
+          "windows": 146,
+          "episodes": 15,
+          "first": 9
+        },
+        "combined": {
+          "windows": 128,
+          "episodes": 12,
+          "first": 9
+        }
+      },
+      "fwc10": {
+        "windows": 212,
+        "warning": {
+          "windows": 212,
+          "episodes": 1,
+          "first": 1
+        },
+        "transition_confirmed": {
+          "windows": 212,
+          "episodes": 1,
+          "first": 1
+        },
+        "range_confirmed": {
+          "windows": 212,
+          "episodes": 1,
+          "first": 1
+        },
+        "gap": {
+          "windows": 212,
+          "episodes": 1,
+          "first": 1
+        },
+        "majority": {
+          "windows": 212,
+          "episodes": 1,
+          "first": 1
+        },
+        "combined": {
+          "windows": 212,
+          "episodes": 1,
+          "first": 1
+        }
+      },
+      "fwe10": {
+        "windows": 208,
+        "warning": {
+          "windows": 208,
+          "episodes": 8,
+          "first": 1
+        },
+        "transition_confirmed": {
+          "windows": 208,
+          "episodes": 8,
+          "first": 1
+        },
+        "range_confirmed": {
+          "windows": 208,
+          "episodes": 8,
+          "first": 1
+        },
+        "gap": {
+          "windows": 208,
+          "episodes": 8,
+          "first": 1
+        },
+        "majority": {
+          "windows": 208,
+          "episodes": 8,
+          "first": 1
+        },
+        "combined": {
+          "windows": 208,
+          "episodes": 8,
+          "first": 1
+        }
+      },
+      "nc1": {
+        "windows": 214,
+        "warning": {
+          "windows": 210,
+          "episodes": 1,
+          "first": 5
+        },
+        "transition_confirmed": {
+          "windows": 208,
+          "episodes": 1,
+          "first": 7
+        },
+        "range_confirmed": {
+          "windows": 208,
+          "episodes": 1,
+          "first": 7
+        },
+        "gap": {
+          "windows": 208,
+          "episodes": 1,
+          "first": 7
+        },
+        "majority": {
+          "windows": 209,
+          "episodes": 1,
+          "first": 6
+        },
+        "combined": {
+          "windows": 207,
+          "episodes": 1,
+          "first": 8
+        }
+      },
+      "normal": {
+        "windows": 212,
+        "warning": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "transition_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "range_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "gap": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "majority": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "combined": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        }
+      },
+      "normal cf4": {
+        "windows": 211,
+        "warning": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "transition_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "range_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "gap": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "majority": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "combined": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        }
+      },
+      "rl10": {
+        "windows": 211,
+        "warning": {
+          "windows": 75,
+          "episodes": 6,
+          "first": 8
+        },
+        "transition_confirmed": {
+          "windows": 75,
+          "episodes": 6,
+          "first": 8
+        },
+        "range_confirmed": {
+          "windows": 67,
+          "episodes": 4,
+          "first": 9
+        },
+        "gap": {
+          "windows": 75,
+          "episodes": 6,
+          "first": 8
+        },
+        "majority": {
+          "windows": 62,
+          "episodes": 5,
+          "first": 8
+        },
+        "combined": {
+          "windows": 62,
+          "episodes": 5,
+          "first": 8
+        }
+      },
+      "ro10": {
+        "windows": 212,
+        "warning": {
+          "windows": 212,
+          "episodes": 1,
+          "first": 1
+        },
+        "transition_confirmed": {
+          "windows": 210,
+          "episodes": 1,
+          "first": 3
+        },
+        "range_confirmed": {
+          "windows": 210,
+          "episodes": 1,
+          "first": 3
+        },
+        "gap": {
+          "windows": 210,
+          "episodes": 1,
+          "first": 3
+        },
+        "majority": {
+          "windows": 202,
+          "episodes": 3,
+          "first": 1
+        },
+        "combined": {
+          "windows": 198,
+          "episodes": 2,
+          "first": 8
+        }
+      }
+    },
+    "stress": {
+      "normal b": {
+        "windows": 213,
+        "warning": {
+          "windows": 11,
+          "episodes": 4,
+          "first": 5
+        },
+        "transition_confirmed": {
+          "windows": 7,
+          "episodes": 2,
+          "first": 193
+        },
+        "range_confirmed": {
+          "windows": 5,
+          "episodes": 1,
+          "first": 194
+        },
+        "gap": {
+          "windows": 4,
+          "episodes": 1,
+          "first": 195
+        },
+        "majority": {
+          "windows": 8,
+          "episodes": 2,
+          "first": 5
+        },
+        "combined": {
+          "windows": 4,
+          "episodes": 1,
+          "first": 195
+        }
+      },
+      "rl40 alt--many unsteady tests": {
+        "windows": 212,
+        "warning": {
+          "windows": 208,
+          "episodes": 1,
+          "first": 5
+        },
+        "transition_confirmed": {
+          "windows": 206,
+          "episodes": 1,
+          "first": 7
+        },
+        "range_confirmed": {
+          "windows": 206,
+          "episodes": 1,
+          "first": 7
+        },
+        "gap": {
+          "windows": 206,
+          "episodes": 1,
+          "first": 7
+        },
+        "majority": {
+          "windows": 208,
+          "episodes": 1,
+          "first": 5
+        },
+        "combined": {
+          "windows": 206,
+          "episodes": 1,
+          "first": 7
+        }
+      }
+    },
+    "extra": {
+      "cf6": {
+        "windows": 208,
+        "warning": {
+          "windows": 38,
+          "episodes": 7,
+          "first": 11
+        },
+        "transition_confirmed": {
+          "windows": 36,
+          "episodes": 7,
+          "first": 13
+        },
+        "range_confirmed": {
+          "windows": 25,
+          "episodes": 4,
+          "first": 13
+        },
+        "gap": {
+          "windows": 30,
+          "episodes": 6,
+          "first": 13
+        },
+        "majority": {
+          "windows": 15,
+          "episodes": 3,
+          "first": 13
+        },
+        "combined": {
+          "windows": 11,
+          "episodes": 3,
+          "first": 15
+        }
+      }
+    },
+    "level_10": {
+      "normal": {
+        "windows": 212,
+        "warning": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "transition_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "range_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "gap": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "majority": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "combined": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        }
+      },
+      "normal cf4": {
+        "windows": 211,
+        "warning": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "transition_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "range_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "gap": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "majority": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "combined": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        }
+      },
+      "normal cf6": {
+        "windows": 212,
+        "warning": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "transition_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "range_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "gap": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "majority": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "combined": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        }
+      },
+      "rl10": {
+        "windows": 211,
+        "warning": {
+          "windows": 72,
+          "episodes": 4,
+          "first": 8
+        },
+        "transition_confirmed": {
+          "windows": 72,
+          "episodes": 4,
+          "first": 8
+        },
+        "range_confirmed": {
+          "windows": 68,
+          "episodes": 4,
+          "first": 9
+        },
+        "gap": {
+          "windows": 72,
+          "episodes": 4,
+          "first": 8
+        },
+        "majority": {
+          "windows": 67,
+          "episodes": 6,
+          "first": 8
+        },
+        "combined": {
+          "windows": 65,
+          "episodes": 6,
+          "first": 8
+        }
+      }
+    },
+    "level_20": {
+      "normal cf2": {
+        "windows": 210,
+        "warning": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "transition_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "range_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "gap": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "majority": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "combined": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        }
+      },
+      "normal eo": {
+        "windows": 212,
+        "warning": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "transition_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "range_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "gap": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "majority": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "combined": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        }
+      },
+      "normal r": {
+        "windows": 212,
+        "warning": {
+          "windows": 144,
+          "episodes": 7,
+          "first": 25
+        },
+        "transition_confirmed": {
+          "windows": 137,
+          "episodes": 6,
+          "first": 25
+        },
+        "range_confirmed": {
+          "windows": 103,
+          "episodes": 1,
+          "first": 61
+        },
+        "gap": {
+          "windows": 137,
+          "episodes": 6,
+          "first": 25
+        },
+        "majority": {
+          "windows": 202,
+          "episodes": 2,
+          "first": 10
+        },
+        "combined": {
+          "windows": 202,
+          "episodes": 2,
+          "first": 10
+        }
+      },
+      "rl20": {
+        "windows": 212,
+        "warning": {
+          "windows": 58,
+          "episodes": 2,
+          "first": 34
+        },
+        "transition_confirmed": {
+          "windows": 54,
+          "episodes": 1,
+          "first": 155
+        },
+        "range_confirmed": {
+          "windows": 54,
+          "episodes": 1,
+          "first": 155
+        },
+        "gap": {
+          "windows": 54,
+          "episodes": 1,
+          "first": 155
+        },
+        "majority": {
+          "windows": 69,
+          "episodes": 4,
+          "first": 80
+        },
+        "combined": {
+          "windows": 65,
+          "episodes": 3,
+          "first": 80
+        }
+      }
+    },
+    "level_30": {
+      "normal nc": {
+        "windows": 212,
+        "warning": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "transition_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "range_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "gap": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "majority": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "combined": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        }
+      },
+      "normal r1": {
+        "windows": 208,
+        "warning": {
+          "windows": 29,
+          "episodes": 4,
+          "first": 4
+        },
+        "transition_confirmed": {
+          "windows": 27,
+          "episodes": 4,
+          "first": 6
+        },
+        "range_confirmed": {
+          "windows": 11,
+          "episodes": 1,
+          "first": 55
+        },
+        "gap": {
+          "windows": 23,
+          "episodes": 4,
+          "first": 6
+        },
+        "majority": {
+          "windows": 9,
+          "episodes": 2,
+          "first": 54
+        },
+        "combined": {
+          "windows": 7,
+          "episodes": 2,
+          "first": 56
+        }
+      },
+      "normal1": {
+        "windows": 212,
+        "warning": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "transition_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "range_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "gap": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "majority": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "combined": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        }
+      },
+      "rl30": {
+        "windows": 209,
+        "warning": {
+          "windows": 200,
+          "episodes": 7,
+          "first": 6
+        },
+        "transition_confirmed": {
+          "windows": 197,
+          "episodes": 7,
+          "first": 6
+        },
+        "range_confirmed": {
+          "windows": 196,
+          "episodes": 7,
+          "first": 7
+        },
+        "gap": {
+          "windows": 197,
+          "episodes": 7,
+          "first": 6
+        },
+        "majority": {
+          "windows": 199,
+          "episodes": 7,
+          "first": 6
+        },
+        "combined": {
+          "windows": 197,
+          "episodes": 7,
+          "first": 6
+        }
+      }
+    },
+    "level_40": {
+      "normal cf": {
+        "windows": 212,
+        "warning": {
+          "windows": 52,
+          "episodes": 8,
+          "first": 1
+        },
+        "transition_confirmed": {
+          "windows": 48,
+          "episodes": 8,
+          "first": 3
+        },
+        "range_confirmed": {
+          "windows": 32,
+          "episodes": 5,
+          "first": 3
+        },
+        "gap": {
+          "windows": 48,
+          "episodes": 8,
+          "first": 3
+        },
+        "majority": {
+          "windows": 3,
+          "episodes": 1,
+          "first": 1
+        },
+        "combined": {
+          "windows": 1,
+          "episodes": 1,
+          "first": 3
+        }
+      },
+      "normal cf5": {
+        "windows": 212,
+        "warning": {
+          "windows": 2,
+          "episodes": 1,
+          "first": 146
+        },
+        "transition_confirmed": {
+          "windows": 2,
+          "episodes": 1,
+          "first": 146
+        },
+        "range_confirmed": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "gap": {
+          "windows": 2,
+          "episodes": 1,
+          "first": 146
+        },
+        "majority": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "combined": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        }
+      },
+      "normal2": {
+        "windows": 212,
+        "warning": {
+          "windows": 27,
+          "episodes": 5,
+          "first": 17
+        },
+        "transition_confirmed": {
+          "windows": 27,
+          "episodes": 5,
+          "first": 17
+        },
+        "range_confirmed": {
+          "windows": 11,
+          "episodes": 1,
+          "first": 149
+        },
+        "gap": {
+          "windows": 25,
+          "episodes": 4,
+          "first": 17
+        },
+        "majority": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        },
+        "combined": {
+          "windows": 0,
+          "episodes": 0,
+          "first": null
+        }
+      },
+      "rl40": {
+        "windows": 205,
+        "warning": {
+          "windows": 201,
+          "episodes": 12,
+          "first": 4
+        },
+        "transition_confirmed": {
+          "windows": 195,
+          "episodes": 12,
+          "first": 6
+        },
+        "range_confirmed": {
+          "windows": 194,
+          "episodes": 12,
+          "first": 6
+        },
+        "gap": {
+          "windows": 193,
+          "episodes": 12,
+          "first": 6
+        },
+        "majority": {
+          "windows": 196,
+          "episodes": 12,
+          "first": 6
+        },
+        "combined": {
+          "windows": 191,
+          "episodes": 12,
+          "first": 6
+        }
+      },
+      "rl40 alt--many unsteady tests": {
+        "windows": 212,
+        "warning": {
+          "windows": 209,
+          "episodes": 1,
+          "first": 4
+        },
+        "transition_confirmed": {
+          "windows": 207,
+          "episodes": 1,
+          "first": 6
+        },
+        "range_confirmed": {
+          "windows": 207,
+          "episodes": 1,
+          "first": 6
+        },
+        "gap": {
+          "windows": 207,
+          "episodes": 1,
+          "first": 6
+        },
+        "majority": {
+          "windows": 207,
+          "episodes": 1,
+          "first": 6
+        },
+        "combined": {
+          "windows": 207,
+          "episodes": 1,
+          "first": 6
+        }
+      }
+    },
+    "unlabelled": {
+      "near normal1": {
+        "windows": 212,
+        "warning": {
+          "windows": 65,
+          "episodes": 5,
+          "first": 8
+        },
+        "transition_confirmed": {
+          "windows": 61,
+          "episodes": 4,
+          "first": 8
+        },
+        "range_confirmed": {
+          "windows": 58,
+          "episodes": 4,
+          "first": 9
+        },
+        "gap": {
+          "windows": 61,
+          "episodes": 4,
+          "first": 8
+        },
+        "majority": {
+          "windows": 67,
+          "episodes": 5,
+          "first": 7
+        },
+        "combined": {
+          "windows": 65,
+          "episodes": 5,
+          "first": 7
+        }
+      },
+      "near normal2": {
+        "windows": 211,
+        "warning": {
+          "windows": 13,
+          "episodes": 3,
+          "first": 9
+        },
+        "transition_confirmed": {
+          "windows": 10,
+          "episodes": 2,
+          "first": 9
+        },
+        "range_confirmed": {
+          "windows": 8,
+          "episodes": 1,
+          "first": 10
+        },
+        "gap": {
+          "windows": 10,
+          "episodes": 2,
+          "first": 9
+        },
+        "majority": {
+          "windows": 15,
+          "episodes": 4,
+          "first": 9
+        },
+        "combined": {
+          "windows": 10,
+          "episodes": 2,
+          "first": 9
+        }
+      },
+      "near normal3": {
+        "windows": 210,
+        "warning": {
+          "windows": 181,
+          "episodes": 7,
+          "first": 6
+        },
+        "transition_confirmed": {
+          "windows": 176,
+          "episodes": 6,
+          "first": 6
+        },
+        "range_confirmed": {
+          "windows": 170,
+          "episodes": 5,
+          "first": 7
+        },
+        "gap": {
+          "windows": 172,
+          "episodes": 6,
+          "first": 6
+        },
+        "majority": {
+          "windows": 165,
+          "episodes": 7,
+          "first": 6
+        },
+        "combined": {
+          "windows": 154,
+          "episodes": 6,
+          "first": 6
+        }
+      },
+      "normal cf3": {
+        "windows": 211,
+        "warning": {
+          "windows": 6,
+          "episodes": 2,
+          "first": 121
+        },
+        "transition_confirmed": {
+          "windows": 6,
+          "episodes": 2,
+          "first": 121
+        },
+        "range_confirmed": {
+          "windows": 5,
+          "episodes": 1,
+          "first": 121
+        },
+        "gap": {
+          "windows": 6,
+          "episodes": 2,
+          "first": 121
+        },
+        "majority": {
+          "windows": 6,
+          "episodes": 2,
+          "first": 121
+        },
+        "combined": {
+          "windows": 6,
+          "episodes": 2,
+          "first": 121
+        }
+      },
+      "normal dpv": {
+        "windows": 211,
+        "warning": {
+          "windows": 211,
+          "episodes": 4,
+          "first": 1
+        },
+        "transition_confirmed": {
+          "windows": 211,
+          "episodes": 4,
+          "first": 1
+        },
+        "range_confirmed": {
+          "windows": 211,
+          "episodes": 4,
+          "first": 1
+        },
+        "gap": {
+          "windows": 211,
+          "episodes": 4,
+          "first": 1
+        },
+        "majority": {
+          "windows": 211,
+          "episodes": 4,
+          "first": 1
+        },
+        "combined": {
+          "windows": 211,
+          "episodes": 4,
+          "first": 1
+        }
+      }
+    }
+  }
+}

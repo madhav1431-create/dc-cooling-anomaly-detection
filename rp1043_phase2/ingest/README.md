@@ -1,0 +1,22 @@
+# Analyze another recording locally
+
+The [standalone dashboard](../dashboard/ChillerScope.html) replays the lab study without installing anything. This optional application scores new data locally using the trained models. Run it from the Phase 2 root after creating the [training artifacts](../REPRODUCE.md). The local project used for the study already has these artifacts.
+
+```powershell
+python -m streamlit run ingest/app.py --server.address 127.0.0.1
+```
+
+On Windows, you can also run `./ingest/start.ps1 -Python "path-to-your-python.exe"` in PowerShell to use a specific environment and automatically include local dependencies.
+
+Download the [CSV header](template.csv), add one recording in chronological order and choose **Analyze recording**. Use the exact column names and units in the template. The header contains time in seconds, Unit Status and 23 sensor values. The readings include temperatures and temperature differences in Fahrenheit, pressure in psi, flow in US gallons per minute, power in kW and current in amperes. No true fault labels are required. Use comparable instrumentation and confirm the sensor meanings before interpreting scores.
+
+- Use one machine per file. Separate runs must have a time break or a non-running row. Status 20 means running in RP-1043. Samples need valid measurements and power from 1 to 200 kW.
+- Each decision uses 24 samples spaced 5 to 15 seconds apart. A gap, non-running row or restart resets the history. Partial windows are counted and left out. Malformed, missing or non-finite values cause an error.
+- The local app reads the file in memory. The private replay site does not receive it. The raw class scores in the download are available even when the display waits for confirmation.
+- The model assumes one known fault or healthy operation. A refrigerant shortage does not establish why refrigerant is missing. A use on another chiller needs its own labeled validation.
+
+For command-line use, supply a new output path. Add `--baseline` for Extra Trees or `--specialist` for just the thermal model. The default is Combined.
+
+```powershell
+python -B -m ingest.predict readings.csv --output predictions.csv
+```

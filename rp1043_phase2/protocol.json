@@ -1,0 +1,91 @@
+{
+  "id": "rp1043-mild-v1",
+  "archive_sha256": "c6c51fc7d8a22eb945dacb12aac5b7cb503464caa92f06838272ec44c13fa892",
+  "source": "https://doi.org/10.6084/m9.figshare.28435232.v1",
+  "features": [
+    "TEI",
+    "TEO",
+    "TCI",
+    "TCO",
+    "PRE",
+    "PRC",
+    "kW",
+    "FWC",
+    "FWE"
+  ],
+  "core_count": 7,
+  "steps": 24,
+  "min_dt": 5,
+  "max_dt": 15,
+  "status": 20,
+  "power_kw": [
+    1,
+    200
+  ],
+  "nominal_seconds": 10,
+  "calibration_fpr": 0.01,
+  "splits": {
+    "train": [
+      "normal1",
+      "normal2",
+      "normal r1",
+      "normal eo",
+      "normal cf",
+      "normal cf5",
+      "normal cf6",
+      "normal nc",
+      "fwc20",
+      "fwc40",
+      "fwe20",
+      "fwe40",
+      "rl20",
+      "rl40",
+      "ro20",
+      "ro40",
+      "cf20",
+      "cf45",
+      "nc3"
+    ],
+    "validation": [
+      "normal r",
+      "normal cf2",
+      "fwc30",
+      "fwe30",
+      "rl30",
+      "ro30",
+      "cf30",
+      "nc2"
+    ],
+    "test": [
+      "normal",
+      "normal cf4",
+      "fwc10",
+      "fwe10",
+      "rl10",
+      "ro10",
+      "cf12",
+      "nc1"
+    ],
+    "extra": [
+      "cf6"
+    ]
+  },
+  "expected": {
+    "train": [
+      1692,
+      2316
+    ],
+    "validation": [
+      422,
+      1268
+    ],
+    "test": [
+      423,
+      1266
+    ],
+    "extra": [
+      0,
+      208
+    ]
+  }
+}

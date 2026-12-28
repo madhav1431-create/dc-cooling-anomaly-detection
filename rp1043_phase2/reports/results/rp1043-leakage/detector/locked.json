@@ -1,0 +1,66 @@
+{
+  "choice": "load/average/0.08",
+  "candidates": 42,
+  "eligible": 8,
+  "columns": [
+    "TEI",
+    "TEO",
+    "TCI",
+    "TCO",
+    "PRE",
+    "PRC",
+    "kW",
+    "FWC",
+    "FWE",
+    "TRC_sub",
+    "TEA",
+    "TCA",
+    "TRE",
+    "TRC",
+    "Tsh_suc",
+    "Tsh_dis",
+    "T_suc",
+    "TR_dis",
+    "TWEI",
+    "TWEO",
+    "TWCI",
+    "TWCO",
+    "Amps"
+  ],
+  "calibration": [
+    -0.3693467796478114,
+    0.9112118742544697,
+    0.48365208598298726
+  ],
+  "threshold": 0.4937601280600797,
+  "challenge": [
+    "near normal1",
+    "near normal2",
+    "near normal3",
+    "normal cf3",
+    "normal dpv"
+  ],
+  "held_levels": [
+    10,
+    20,
+    30,
+    40
+  ],
+  "selection": "4 rotating pairs, hold 20% fixed, rank and calibrate before scoring",
+  "hashes": {
+    "experiments/rp1043-leakage/detector/development.json": "f56072b683e0317aec02f11e65e4702e69937ec81a8ca61158fbbcf5f653a796",
+    "experiments/rp1043-leakage/detector/reference.joblib": "0447a78b8e2e4c39d2019c21e7ced81f5dccd5eb59b4a6d8cb25ca75b5a363f4",
+    "experiments/rp1043-charge-followup/locked.json": "be26382e7312614d5f5039e18e0c25c999b94b60d6412e4083cf2071e518ab17",
+    "experiments/rp1043-charge-followup/detector.joblib": "8637e538ad8447f5219427cc81f97ad41affa585fb3610e8e3830144d08a8aba",
+    "protocol.json": "3d7506e1e55648f7cc6613d7a126ed3b1a17be3ebaff1f66804c01892f93fd70",
+    "leakage/signals.py": "7900c8f12492118ace75d99d4dab912252214c6f805585266a15cd5b8ac6ee09",
+    "leakage/develop.py": "c9efa441d93c336fa2a9dc43336c25b61655c1b7a15787d4f13272e372687ca3",
+    "targeted/charge.py": "e30463a6e4b5c313acdd89204d171afc4646c2c83a029fee946c71301946de53",
+    "targeted/combined.py": "53946379d45d3e3d18149ad798b76bb83bd6d4bde9b4b8e59028c48f0fee2a09",
+    "targeted/physics.py": "fdc6790e6f633f6bacee5489436ef80bc3968a39b69e5a3bc69900d15e7cc068",
+    "targeted/channels.py": "639e94d166b28673c1464376de449a63f19a6e7761488de2f9958746566a0803",
+    "improvement/persistence.py": "caf4ebb88692916d0e475194dff37de70298d2ab785f170dee3dd28ab77d3011",
+    "improvement/signals.py": "d9f177955aa9e01074101801c9a87c065eaf80d56e1ad2259399a411f525dbe1",
+    "evaluation.py": "4ea5f293098e8adb7bcab6d4cd692490595df718f17d7705d6117e87c75630b2"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "choice": "corroborate:0.25",
+  "threshold": 0.48365208598298726,
+  "settings": 24,
+  "eligible": 14,
+  "hashes": {
+    "experiments/rp1043-charge-followup/development.json": "3147a05abdf026ade3684eb18e70185d6789a0a3213eef0b4c17c4db6610d283",
+    "experiments/rp1043-charge-followup/detector.joblib": "8637e538ad8447f5219427cc81f97ad41affa585fb3610e8e3830144d08a8aba",
+    "targeted/charge.py": "e30463a6e4b5c313acdd89204d171afc4646c2c83a029fee946c71301946de53",
+    "experiments/rp1043-targeted-v3/locked.json": "b2e682e8bf06a63b7f46772e66d62cef66b7163662f6439b46d3b66f10f1c3f3"
+  }
+}

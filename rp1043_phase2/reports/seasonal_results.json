@@ -1,0 +1,365 @@
+{
+  "plan": {
+    "source": "https://doi.org/10.6084/m9.figshare.32002461.v2",
+    "documentation": "https://doi.org/10.1038/s41597-026-08853-1",
+    "equipment": "One ORNL residential 3-ton R-410A air-source heat pump in cooling mode",
+    "purpose": "Separate test of a thermal indicator. No RP-1043 weights or predictions are used.",
+    "inputs": {
+      "A": "Timestamp",
+      "C": "Outdoor air Temperature (C)",
+      "Q": "Liquid line Temperature (C)",
+      "S": "Liquid line Pressure (kPa)",
+      "T": "On/Off Status"
+    },
+    "partition": "First two Baseline calendar dates fit, third calibrates, fourth tests healthy. UC10 is a separate test. If a baseline part has no complete windows, also report a chronological 50/25/25 elapsed-time split as a fallback.",
+    "windows": "Skip the first five valid consecutive one-minute ON samples in each uninterrupted stretch. Take nonoverlapping four-minute means. Reset at day or partition changes, off, missing sensors and clock gaps. Retain all complete windows.",
+    "fit": "Ridge regression of liquid temperature on fit-standardized liquid pressure and outdoor temperature, their squares and interaction. Penalty 1, unpenalized intercept.",
+    "alarm": "Measured minus expected liquid temperature strictly above calibration order statistic allowing floor(n / 100) alarms. A high residual suggests reduced subcooling.",
+    "overlap": "Include all windows. Also show the subset inside the marginal fit ranges of both inputs.",
+    "limitations": [
+      "This empirical residual is a proxy for subcooling, not an estimate of charge or leak rate.",
+      "One test machine, one 10% reduction experiment and one short baseline. Windows within runs are correlated.",
+      "The UC10 trial precedes the baseline. This is a retrospective comparison with no forecast claim.",
+      "Weather and operating conditions differ between runs. Marginal range overlap need not imply joint support.",
+      "The nominal 1% calibration allowance does not guarantee a 1% false-alarm rate on other days."
+    ]
+  },
+  "code_sha256": "be2a8bac7ed30b58500e4e69bae60152ae650e06ca86c0999ca98ed93efedbcd",
+  "files": {
+    "Baseline": {
+      "file_id": 66511121,
+      "sheet": "Baseline",
+      "bytes": 799972,
+      "md5": "60ef58d59e128c2d00db1f8044b11594",
+      "sha256": "360755000c2dc019cd425197e9008fd915d567f1c65a107a6062f5d3fa795503"
+    },
+    "UC10": {
+      "file_id": 66511127,
+      "sheet": "UC10",
+      "bytes": 5597981,
+      "md5": "e45ccb7354f9fcf694ee9ff6659f1982",
+      "sha256": "dfdec29dde1f89762020a657cd63a9ccba990803c2f4fb0c63fcd277889b1fbd"
+    }
+  },
+  "calendar_days": {
+    "status": "No eligible windows for at least one partition",
+    "days": {
+      "fit": {
+        "2025-08-08": {
+          "samples": 900,
+          "on": 363,
+          "invalid_on": 0,
+          "warmup": 195,
+          "windows": 28,
+          "unused_tail": 56
+        },
+        "2025-08-09": {
+          "samples": 1440,
+          "on": 514,
+          "invalid_on": 0,
+          "warmup": 260,
+          "windows": 42,
+          "unused_tail": 86
+        }
+      },
+      "calibration": {
+        "2025-08-10": {
+          "samples": 1440,
+          "on": 575,
+          "invalid_on": 0,
+          "warmup": 265,
+          "windows": 57,
+          "unused_tail": 82
+        }
+      },
+      "healthy_test": {
+        "2025-08-11": {
+          "samples": 480,
+          "on": 37,
+          "invalid_on": 0,
+          "warmup": 30,
+          "windows": 0,
+          "unused_tail": 7
+        }
+      },
+      "undercharge_10": {
+        "2025-08-04": {
+          "samples": 840,
+          "on": 252,
+          "invalid_on": 0,
+          "warmup": 155,
+          "windows": 12,
+          "unused_tail": 49
+        },
+        "2025-08-05": {
+          "samples": 1440,
+          "on": 382,
+          "invalid_on": 0,
+          "warmup": 205,
+          "windows": 28,
+          "unused_tail": 65
+        },
+        "2025-08-06": {
+          "samples": 1440,
+          "on": 549,
+          "invalid_on": 0,
+          "warmup": 227,
+          "windows": 64,
+          "unused_tail": 66
+        },
+        "2025-08-07": {
+          "samples": 1440,
+          "on": 456,
+          "invalid_on": 0,
+          "warmup": 235,
+          "windows": 36,
+          "unused_tail": 77
+        },
+        "2025-08-08": {
+          "samples": 540,
+          "on": 46,
+          "invalid_on": 0,
+          "warmup": 35,
+          "windows": 1,
+          "unused_tail": 7
+        }
+      }
+    }
+  },
+  "fallback_elapsed_time": {
+    "status": "complete",
+    "model": {
+      "center": [
+        1781.5002218789418,
+        30.768710124798712
+      ],
+      "scale": [
+        67.51287925801898,
+        1.9658338746935722
+      ],
+      "weights": [
+        33.16655103006318,
+        0.5290892215217212,
+        1.45055737267498,
+        -0.03854956345150427,
+        -0.27855146315142054,
+        0.2845914588160228
+      ],
+      "threshold_deg_C": 0.6085420702273368,
+      "fit_pressure_kPa": [
+        1595.252859399,
+        1910.4723234110002
+      ],
+      "fit_outdoor_deg_C": [
+        24.960606944444446,
+        33.98886388888889
+      ]
+    },
+    "fit": {
+      "start": "2025-08-08T09:00:00",
+      "end": "2025-08-09T20:29:00",
+      "samples": 2130,
+      "windows": 69,
+      "flagged": 1,
+      "flagged_fraction": 0.014492753623188406,
+      "median_residual_deg_C": -0.012520351437615318,
+      "pressure_range_kPa": [
+        1595.252859399,
+        1910.4723234110002
+      ],
+      "outdoor_range_deg_C": [
+        24.960606944444446,
+        33.98886388888889
+      ],
+      "pressure_in_fit_range": 69,
+      "outdoor_in_fit_range": 69,
+      "inside_both_ranges": 69,
+      "flagged_inside_both": 1,
+      "rate_inside_both": 0.014492753623188406,
+      "days": {
+        "2025-08-08": {
+          "samples": 900,
+          "on": 363,
+          "invalid_on": 0,
+          "warmup": 195,
+          "windows": 28,
+          "unused_tail": 56,
+          "flagged": 0,
+          "inside_both_ranges": 28
+        },
+        "2025-08-09": {
+          "samples": 1230,
+          "on": 457,
+          "invalid_on": 0,
+          "warmup": 220,
+          "windows": 41,
+          "unused_tail": 73,
+          "flagged": 1,
+          "inside_both_ranges": 41
+        }
+      }
+    },
+    "calibration": {
+      "start": "2025-08-09T20:30:00",
+      "end": "2025-08-10T14:14:00",
+      "samples": 1065,
+      "windows": 20,
+      "flagged": 0,
+      "flagged_fraction": 0.0,
+      "median_residual_deg_C": 0.3313449938522872,
+      "pressure_range_kPa": [
+        1601.17183849,
+        1816.293004453
+      ],
+      "outdoor_range_deg_C": [
+        24.378894444444448,
+        32.82801666666667
+      ],
+      "pressure_in_fit_range": 20,
+      "outdoor_in_fit_range": 19,
+      "inside_both_ranges": 19,
+      "flagged_inside_both": 0,
+      "rate_inside_both": 0.0,
+      "days": {
+        "2025-08-09": {
+          "samples": 210,
+          "on": 57,
+          "invalid_on": 0,
+          "warmup": 40,
+          "windows": 1,
+          "unused_tail": 13,
+          "flagged": 0,
+          "inside_both_ranges": 0
+        },
+        "2025-08-10": {
+          "samples": 855,
+          "on": 224,
+          "invalid_on": 0,
+          "warmup": 119,
+          "windows": 19,
+          "unused_tail": 29,
+          "flagged": 0,
+          "inside_both_ranges": 19
+        }
+      }
+    },
+    "healthy_test": {
+      "start": "2025-08-10T14:15:00",
+      "end": "2025-08-11T07:59:00",
+      "samples": 1065,
+      "windows": 37,
+      "flagged": 0,
+      "flagged_fraction": 0.0,
+      "median_residual_deg_C": -0.15012254394668645,
+      "pressure_range_kPa": [
+        1635.346750644,
+        1843.902898504
+      ],
+      "outdoor_range_deg_C": [
+        25.812629166666664,
+        33.76681527777778
+      ],
+      "pressure_in_fit_range": 37,
+      "outdoor_in_fit_range": 37,
+      "inside_both_ranges": 37,
+      "flagged_inside_both": 0,
+      "rate_inside_both": 0.0,
+      "days": {
+        "2025-08-10": {
+          "samples": 585,
+          "on": 351,
+          "invalid_on": 0,
+          "warmup": 150,
+          "windows": 37,
+          "unused_tail": 53,
+          "flagged": 0,
+          "inside_both_ranges": 37
+        },
+        "2025-08-11": {
+          "samples": 480,
+          "on": 37,
+          "invalid_on": 0,
+          "warmup": 30,
+          "windows": 0,
+          "unused_tail": 7,
+          "flagged": 0,
+          "inside_both_ranges": 0
+        }
+      }
+    },
+    "undercharge_10": {
+      "start": "2025-08-04T10:00:00",
+      "end": "2025-08-08T08:59:00",
+      "samples": 5700,
+      "windows": 141,
+      "flagged": 140,
+      "flagged_fraction": 0.9929078014184397,
+      "median_residual_deg_C": 3.0913419402654725,
+      "pressure_range_kPa": [
+        1500.2258296989999,
+        1840.433282903
+      ],
+      "outdoor_range_deg_C": [
+        22.183511111111113,
+        33.312200000000004
+      ],
+      "pressure_in_fit_range": 136,
+      "outdoor_in_fit_range": 136,
+      "inside_both_ranges": 135,
+      "flagged_inside_both": 135,
+      "rate_inside_both": 1.0,
+      "days": {
+        "2025-08-04": {
+          "samples": 840,
+          "on": 252,
+          "invalid_on": 0,
+          "warmup": 155,
+          "windows": 12,
+          "unused_tail": 49,
+          "flagged": 12,
+          "inside_both_ranges": 12
+        },
+        "2025-08-05": {
+          "samples": 1440,
+          "on": 382,
+          "invalid_on": 0,
+          "warmup": 205,
+          "windows": 28,
+          "unused_tail": 65,
+          "flagged": 28,
+          "inside_both_ranges": 26
+        },
+        "2025-08-06": {
+          "samples": 1440,
+          "on": 549,
+          "invalid_on": 0,
+          "warmup": 227,
+          "windows": 64,
+          "unused_tail": 66,
+          "flagged": 64,
+          "inside_both_ranges": 63
+        },
+        "2025-08-07": {
+          "samples": 1440,
+          "on": 456,
+          "invalid_on": 0,
+          "warmup": 235,
+          "windows": 36,
+          "unused_tail": 77,
+          "flagged": 36,
+          "inside_both_ranges": 34
+        },
+        "2025-08-08": {
+          "samples": 540,
+          "on": 46,
+          "invalid_on": 0,
+          "warmup": 35,
+          "windows": 1,
+          "unused_tail": 7,
+          "flagged": 0,
+          "inside_both_ranges": 0
+        }
+      }
+    }
+  }
+}

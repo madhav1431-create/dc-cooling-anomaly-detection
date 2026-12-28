@@ -1,0 +1,426 @@
+{
+  "source": {
+    "report": "Kim, Payne, Domanski and Hermes (2006), NISTIR 7350, Appendix D",
+    "doi": "https://doi.org/10.6028/NIST.IR.7350",
+    "workbook": "https://www.nist.gov/system/files/documents/2018/07/12/nistir_7350_data_in_appendix_d.xls",
+    "sha256": "52b4853c90a3068fae255351269caf0261058f9d6a2b2186921031a23efa80a7",
+    "bytes": 178688,
+    "equipment": "One residential R410A split heat pump with a thermostatic expansion valve, cooling mode",
+    "sheets": {
+      "NF": "No fault",
+      "UC": "Refrigerant undercharge"
+    },
+    "source_labels_by_excel_row": {
+      "1": "Indoor/outdoor condition #",
+      "2": "Fault level (%)",
+      "5": "Indoor Dry-Bulb Temperature (°F):",
+      "6": "Indoor Dew-Point Temperature (°F):",
+      "7": "Outdoor Dry-Bulb Temperature (°F):",
+      "33": "(EVAPORATOR)",
+      "39": "Exit Superheat (°F):",
+      "42": "(CONDENSER)",
+      "48": "Exit Subcooling (°F):"
+    }
+  },
+  "protocol": {
+    "comparison": "UC minus NF at the same nominal indoor/outdoor condition ID. Negative means lower.",
+    "expected": {
+      "subcooling_f": "lower",
+      "subcooling_minus_superheat_f": "lower"
+    },
+    "condition_ids": [
+      4,
+      5,
+      8,
+      9
+    ],
+    "undercharge_pct": [
+      10,
+      20,
+      30
+    ],
+    "units": "Degrees Fahrenheit. Superheat, subcooling and changes are temperature differences.",
+    "tie": "Exact zero using decimal arithmetic on the reported values. No fitted thresholds."
+  },
+  "scope": "Independent check of physical indicator directions on a different heat pump. The 23-channel chiller detector was not applied. No leak onset, recall or false alarm rate can be inferred from this check. The four healthy references recur across severities. The samples are condition summaries from one unit, not independent installations.",
+  "by_undercharge_pct": {
+    "10": {
+      "subcooling_f": {
+        "pairs": 4,
+        "lower": 4,
+        "tied": 0,
+        "higher": 0,
+        "median_change_f": -5.75
+      },
+      "subcooling_minus_superheat_f": {
+        "pairs": 4,
+        "lower": 4,
+        "tied": 0,
+        "higher": 0,
+        "median_change_f": -8.257
+      }
+    },
+    "20": {
+      "subcooling_f": {
+        "pairs": 4,
+        "lower": 4,
+        "tied": 0,
+        "higher": 0,
+        "median_change_f": -6.6395
+      },
+      "subcooling_minus_superheat_f": {
+        "pairs": 4,
+        "lower": 4,
+        "tied": 0,
+        "higher": 0,
+        "median_change_f": -13.4915
+      }
+    },
+    "30": {
+      "subcooling_f": {
+        "pairs": 4,
+        "lower": 4,
+        "tied": 0,
+        "higher": 0,
+        "median_change_f": -6.9065
+      },
+      "subcooling_minus_superheat_f": {
+        "pairs": 4,
+        "lower": 4,
+        "tied": 0,
+        "higher": 0,
+        "median_change_f": -18.574
+      }
+    }
+  },
+  "all_pairs": {
+    "subcooling_f": {
+      "pairs": 12,
+      "lower": 12,
+      "tied": 0,
+      "higher": 0,
+      "median_change_f": -6.5665
+    },
+    "subcooling_minus_superheat_f": {
+      "pairs": 12,
+      "lower": 12,
+      "tied": 0,
+      "higher": 0,
+      "median_change_f": -13.272
+    }
+  },
+  "pairs": [
+    {
+      "condition": 4,
+      "undercharge_pct": 10,
+      "healthy": {
+        "source_column": "NF!D",
+        "indoor_dry_bulb_f": 69.871,
+        "indoor_dew_point_f": 50.473,
+        "outdoor_dry_bulb_f": 81.732,
+        "subcooling_f": 7.887,
+        "superheat_f": 13.222,
+        "subcooling_minus_superheat_f": -5.335
+      },
+      "undercharge": {
+        "source_column": "UC!B",
+        "indoor_dry_bulb_f": 69.975,
+        "indoor_dew_point_f": 50.28,
+        "outdoor_dry_bulb_f": 81.669,
+        "subcooling_f": 2.284,
+        "superheat_f": 14.315,
+        "subcooling_minus_superheat_f": -12.031
+      },
+      "change_f": {
+        "subcooling_f": -5.603,
+        "subcooling_minus_superheat_f": -6.696
+      }
+    },
+    {
+      "condition": 5,
+      "undercharge_pct": 10,
+      "healthy": {
+        "source_column": "NF!E",
+        "indoor_dry_bulb_f": 79.998,
+        "indoor_dew_point_f": 60.379,
+        "outdoor_dry_bulb_f": 81.762,
+        "subcooling_f": 8.549,
+        "superheat_f": 14.959,
+        "subcooling_minus_superheat_f": -6.41
+      },
+      "undercharge": {
+        "source_column": "UC!E",
+        "indoor_dry_bulb_f": 79.967,
+        "indoor_dew_point_f": 60.191,
+        "outdoor_dry_bulb_f": 81.712,
+        "subcooling_f": 3.404,
+        "superheat_f": 20.549,
+        "subcooling_minus_superheat_f": -17.145
+      },
+      "change_f": {
+        "subcooling_f": -5.145,
+        "subcooling_minus_superheat_f": -10.735
+      }
+    },
+    {
+      "condition": 8,
+      "undercharge_pct": 10,
+      "healthy": {
+        "source_column": "NF!H",
+        "indoor_dry_bulb_f": 69.963,
+        "indoor_dew_point_f": 50.396,
+        "outdoor_dry_bulb_f": 99.923,
+        "subcooling_f": 6.838,
+        "superheat_f": 12.512,
+        "subcooling_minus_superheat_f": -5.674
+      },
+      "undercharge": {
+        "source_column": "UC!H",
+        "indoor_dry_bulb_f": 69.998,
+        "indoor_dew_point_f": 50.598,
+        "outdoor_dry_bulb_f": 100.278,
+        "subcooling_f": 0.941,
+        "superheat_f": 13.374,
+        "subcooling_minus_superheat_f": -12.433
+      },
+      "change_f": {
+        "subcooling_f": -5.897,
+        "subcooling_minus_superheat_f": -6.759
+      }
+    },
+    {
+      "condition": 9,
+      "undercharge_pct": 10,
+      "healthy": {
+        "source_column": "NF!I",
+        "indoor_dry_bulb_f": 79.989,
+        "indoor_dew_point_f": 60.581,
+        "outdoor_dry_bulb_f": 99.968,
+        "subcooling_f": 7.856,
+        "superheat_f": 14.117,
+        "subcooling_minus_superheat_f": -6.261
+      },
+      "undercharge": {
+        "source_column": "UC!K",
+        "indoor_dry_bulb_f": 79.922,
+        "indoor_dew_point_f": 60.181,
+        "outdoor_dry_bulb_f": 99.286,
+        "subcooling_f": 1.089,
+        "superheat_f": 17.105,
+        "subcooling_minus_superheat_f": -16.016
+      },
+      "change_f": {
+        "subcooling_f": -6.767,
+        "subcooling_minus_superheat_f": -9.755
+      }
+    },
+    {
+      "condition": 4,
+      "undercharge_pct": 20,
+      "healthy": {
+        "source_column": "NF!D",
+        "indoor_dry_bulb_f": 69.871,
+        "indoor_dew_point_f": 50.473,
+        "outdoor_dry_bulb_f": 81.732,
+        "subcooling_f": 7.887,
+        "superheat_f": 13.222,
+        "subcooling_minus_superheat_f": -5.335
+      },
+      "undercharge": {
+        "source_column": "UC!C",
+        "indoor_dry_bulb_f": 69.98,
+        "indoor_dew_point_f": 50.871,
+        "outdoor_dry_bulb_f": 81.646,
+        "subcooling_f": 1.516,
+        "superheat_f": 19.325,
+        "subcooling_minus_superheat_f": -17.809
+      },
+      "change_f": {
+        "subcooling_f": -6.371,
+        "subcooling_minus_superheat_f": -12.474
+      }
+    },
+    {
+      "condition": 5,
+      "undercharge_pct": 20,
+      "healthy": {
+        "source_column": "NF!E",
+        "indoor_dry_bulb_f": 79.998,
+        "indoor_dew_point_f": 60.379,
+        "outdoor_dry_bulb_f": 81.762,
+        "subcooling_f": 8.549,
+        "superheat_f": 14.959,
+        "subcooling_minus_superheat_f": -6.41
+      },
+      "undercharge": {
+        "source_column": "UC!F",
+        "indoor_dry_bulb_f": 80.129,
+        "indoor_dew_point_f": 60.342,
+        "outdoor_dry_bulb_f": 81.81,
+        "subcooling_f": 1.546,
+        "superheat_f": 25.347,
+        "subcooling_minus_superheat_f": -23.801
+      },
+      "change_f": {
+        "subcooling_f": -7.003,
+        "subcooling_minus_superheat_f": -17.391
+      }
+    },
+    {
+      "condition": 8,
+      "undercharge_pct": 20,
+      "healthy": {
+        "source_column": "NF!H",
+        "indoor_dry_bulb_f": 69.963,
+        "indoor_dew_point_f": 50.396,
+        "outdoor_dry_bulb_f": 99.923,
+        "subcooling_f": 6.838,
+        "superheat_f": 12.512,
+        "subcooling_minus_superheat_f": -5.674
+      },
+      "undercharge": {
+        "source_column": "UC!I",
+        "indoor_dry_bulb_f": 69.801,
+        "indoor_dew_point_f": 50.283,
+        "outdoor_dry_bulb_f": 99.907,
+        "subcooling_f": 0.895,
+        "superheat_f": 14.361,
+        "subcooling_minus_superheat_f": -13.466
+      },
+      "change_f": {
+        "subcooling_f": -5.943,
+        "subcooling_minus_superheat_f": -7.792
+      }
+    },
+    {
+      "condition": 9,
+      "undercharge_pct": 20,
+      "healthy": {
+        "source_column": "NF!I",
+        "indoor_dry_bulb_f": 79.989,
+        "indoor_dew_point_f": 60.581,
+        "outdoor_dry_bulb_f": 99.968,
+        "subcooling_f": 7.856,
+        "superheat_f": 14.117,
+        "subcooling_minus_superheat_f": -6.261
+      },
+      "undercharge": {
+        "source_column": "UC!L",
+        "indoor_dry_bulb_f": 79.949,
+        "indoor_dew_point_f": 60.564,
+        "outdoor_dry_bulb_f": 99.778,
+        "subcooling_f": 0.948,
+        "superheat_f": 21.718,
+        "subcooling_minus_superheat_f": -20.77
+      },
+      "change_f": {
+        "subcooling_f": -6.908,
+        "subcooling_minus_superheat_f": -14.509
+      }
+    },
+    {
+      "condition": 4,
+      "undercharge_pct": 30,
+      "healthy": {
+        "source_column": "NF!D",
+        "indoor_dry_bulb_f": 69.871,
+        "indoor_dew_point_f": 50.473,
+        "outdoor_dry_bulb_f": 81.732,
+        "subcooling_f": 7.887,
+        "superheat_f": 13.222,
+        "subcooling_minus_superheat_f": -5.335
+      },
+      "undercharge": {
+        "source_column": "UC!D",
+        "indoor_dry_bulb_f": 70.049,
+        "indoor_dew_point_f": 50.735,
+        "outdoor_dry_bulb_f": 81.631,
+        "subcooling_f": 1.125,
+        "superheat_f": 23.699,
+        "subcooling_minus_superheat_f": -22.574
+      },
+      "change_f": {
+        "subcooling_f": -6.762,
+        "subcooling_minus_superheat_f": -17.239
+      }
+    },
+    {
+      "condition": 5,
+      "undercharge_pct": 30,
+      "healthy": {
+        "source_column": "NF!E",
+        "indoor_dry_bulb_f": 79.998,
+        "indoor_dew_point_f": 60.379,
+        "outdoor_dry_bulb_f": 81.762,
+        "subcooling_f": 8.549,
+        "superheat_f": 14.959,
+        "subcooling_minus_superheat_f": -6.41
+      },
+      "undercharge": {
+        "source_column": "UC!G",
+        "indoor_dry_bulb_f": 79.903,
+        "indoor_dew_point_f": 60.713,
+        "outdoor_dry_bulb_f": 81.87,
+        "subcooling_f": 1.338,
+        "superheat_f": 30.558,
+        "subcooling_minus_superheat_f": -29.22
+      },
+      "change_f": {
+        "subcooling_f": -7.211,
+        "subcooling_minus_superheat_f": -22.81
+      }
+    },
+    {
+      "condition": 8,
+      "undercharge_pct": 30,
+      "healthy": {
+        "source_column": "NF!H",
+        "indoor_dry_bulb_f": 69.963,
+        "indoor_dew_point_f": 50.396,
+        "outdoor_dry_bulb_f": 99.923,
+        "subcooling_f": 6.838,
+        "superheat_f": 12.512,
+        "subcooling_minus_superheat_f": -5.674
+      },
+      "undercharge": {
+        "source_column": "UC!J",
+        "indoor_dry_bulb_f": 69.87,
+        "indoor_dew_point_f": 50.62,
+        "outdoor_dry_bulb_f": 99.781,
+        "subcooling_f": 0.708,
+        "superheat_f": 20.452,
+        "subcooling_minus_superheat_f": -19.744
+      },
+      "change_f": {
+        "subcooling_f": -6.13,
+        "subcooling_minus_superheat_f": -14.07
+      }
+    },
+    {
+      "condition": 9,
+      "undercharge_pct": 30,
+      "healthy": {
+        "source_column": "NF!I",
+        "indoor_dry_bulb_f": 79.989,
+        "indoor_dew_point_f": 60.581,
+        "outdoor_dry_bulb_f": 99.968,
+        "subcooling_f": 7.856,
+        "superheat_f": 14.117,
+        "subcooling_minus_superheat_f": -6.261
+      },
+      "undercharge": {
+        "source_column": "UC!M",
+        "indoor_dry_bulb_f": 79.849,
+        "indoor_dew_point_f": 60.559,
+        "outdoor_dry_bulb_f": 99.889,
+        "subcooling_f": 0.805,
+        "superheat_f": 26.975,
+        "subcooling_minus_superheat_f": -26.17
+      },
+      "change_f": {
+        "subcooling_f": -7.051,
+        "subcooling_minus_superheat_f": -19.909
+      }
+    }
+  ]
+}

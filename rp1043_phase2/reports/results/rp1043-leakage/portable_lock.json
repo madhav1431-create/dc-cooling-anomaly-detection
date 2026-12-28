@@ -1,0 +1,33 @@
+{
+  "rule": "reference subcooling minus measured subcooling (degrees F) > threshold",
+  "threshold": 2.0744166801597146,
+  "healthy_calibration": 422,
+  "alarms": 4,
+  "healthy_fit": 1692,
+  "coefficients": [
+    0.1653584181401005,
+    0.34957755760124176,
+    2.397765982811968,
+    0.015240952841100547,
+    0.183718547618998,
+    0.1358642158447524,
+    -0.13536994533341756,
+    -0.27407667436335853,
+    -0.07873933270556935,
+    -0.024307462276434634,
+    -0.06959807583013014,
+    0.060548474418405364,
+    -0.018924916950313665,
+    0.024673870907931782,
+    0.15842067860633302,
+    -0.07961024208268204,
+    -0.26753755818031305,
+    -0.0970814691890392,
+    0.17118478009199595
+  ],
+  "intercept": 6.478473753897237,
+  "source_sha256": "55c97c9641520a0b073fc4e31ab583d3831b019776fc49a3de7a79d5afa60258",
+  "external": "NISTIR 7350 Appendix D, UC against paired NF, each of 4 conditions per severity",
+  "external_reference": "Condition-matched healthy measurement replaces the chiller reference regression.",
+  "interpretation": "Sensitivity of a standalone subcooling rule only. No independent negatives or full-model test."
+}

@@ -1,0 +1,72 @@
+{
+  "version": "rp1043-physics-v2",
+  "features": [
+    "TEI",
+    "TEO",
+    "TCI",
+    "TCO",
+    "PRE",
+    "PRC",
+    "kW",
+    "FWC",
+    "FWE",
+    "TRC_sub",
+    "TEA",
+    "TCA",
+    "TRE",
+    "TRC",
+    "Tsh_suc",
+    "Tsh_dis",
+    "T_suc",
+    "TR_dis"
+  ],
+  "primary_metric": "equal mean of rl,ro,cf recalls",
+  "secondary": [
+    "overall macro recall",
+    "healthy alarms",
+    "extra cf6",
+    "stress control and severe undercharge"
+  ],
+  "baseline": "lstm_flows_all_pumps_42_final",
+  "choices": {
+    "primary": {
+      "key": "smooth_trees_0.15",
+      "threshold": 0.6681746931180048,
+      "development_score": 0.6911154118142698
+    },
+    "original_channels": {
+      "key": "nine_extra_trees_0.15",
+      "threshold": 0.4096663877574843,
+      "development_score": 0.5562105037465018
+    },
+    "score_smoothing": {
+      "key": "thermal_blend_0.35",
+      "threshold": 0.7006333131022,
+      "development_score": 0.6269546883933677
+    }
+  },
+  "python": "3.12.10",
+  "versions": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "xlrd": "2.0.2"
+  },
+  "file_hashes": {
+    "experiments\\rp1043-physics-v2\\development\\nine.joblib": "d7a72f036cdcf7be6e2dbee54f0afb1f7a3367ea01ddea94849937dc41a2b58c",
+    "experiments\\rp1043-physics-v2\\development\\smooth.joblib": "42515f998998dca60b331ca8b326190f55a64431fb7284977209b6c5c53647d3",
+    "experiments\\rp1043-physics-v2\\development\\thermal.joblib": "84c3da6000550551dffcf309ea58cfb7a1970e547fbca9f3096aa11770b5566d",
+    "experiments\\rp1043-physics-v2\\development\\candidates.json": "87cfcd8795761ed3270bd5d5c24a22d55b7002443191c0f29a7f01407261fb91",
+    "experiments\\rp1043-physics-v2\\development\\smooth.json": "2e3c8fe7b8cdc576d3615921ee726629d3fb4bf9201d6762b623d9050c7a8258",
+    "improvement\\data.py": "b4f0980991ad17a910f8fb37cc46016b10ba55ba63b681e9e6baa8810fa643c2",
+    "improvement\\develop.py": "a7a0c2bc5c85b40b98915ca85b4528c6c38ac52fad2734f455a538030fa7ef01",
+    "improvement\\freeze.py": "2b5451346c0f433152d5af31822dc0d7cb9e3b4d9f6a6f9c829de0db2baaa400",
+    "improvement\\persistence.py": "caf4ebb88692916d0e475194dff37de70298d2ab785f170dee3dd28ab77d3011",
+    "improvement\\signals.py": "d9f177955aa9e01074101801c9a87c065eaf80d56e1ad2259399a411f525dbe1",
+    "improvement\\__init__.py": "ea708b805edd610e1e62d19329db07c24677e5d5ea7322dac1fdfa20b6eaf32b"
+  },
+  "cache_hashes": {
+    "train": "c3d0b6936ee3477d1078f422b0931b200b4e3ef3f00e82a68b7ade11ce6f685f",
+    "validation": "988adc0d4f94307bd54e70e253d944707ed975731bb409f8dddd4596534114db"
+  }
+}

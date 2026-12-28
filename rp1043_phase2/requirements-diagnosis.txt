@@ -1,0 +1,2 @@
+-r requirements-training.txt
+xgboost==3.5.0
