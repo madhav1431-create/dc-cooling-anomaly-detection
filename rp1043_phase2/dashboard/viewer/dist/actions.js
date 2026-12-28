@@ -19,6 +19,26 @@ function rateBar(v,n,other=false){
 function evaluation(){
  return data.runs.filter(r=>r.split===split).map(r=>({run:r,healthy:r.family==='normal',n:r.windows.length,p:r.windows.filter(w=>w.warning).length,c:r.windows.filter(w=>w.confirmed).length}));
 }
+function trendComparison(rows){
+ const study=data.trend;
+ if(!study)return '';
+ const faults=rows.filter(z=>!z.healthy),all=study.controls;
+ const targets=faults.filter(z=>study.runs[z.run.id].guarded_added.length);
+ const cells=targets.map(({run:r,n})=>{
+  const {base,guarded,guarded_added}=study.runs[r.id];
+  return '<div><b>'+esc(r.name)+'</b><div class="target-count">'+base.primary+' → <strong>'+guarded.primary+'</strong> <small>of '+n+' flagged</small></div>'+
+   '<p>'+pct(base.primary,n)+' → '+pct(guarded.primary,n)+' · First warning stays at window '+base.first+'</p>'+
+   '<p>Confirmed '+base.confirmed+' → '+guarded.confirmed+' · Correct names with Combined '+base.correct+' → '+guarded.correct+'</p>'+
+   '<button class="link" data-replay="'+esc(r.id)+'" data-window="'+guarded_added[0]+'">Inspect window '+guarded_added[0]+' '+icon('chevron-right')+'</button></div>';
+ }).join('');
+ const controls=rows.filter(z=>z.healthy);
+ const healthy=controls.reduce((a,z)=>a+z.n,0);
+ const unchanged=controls.reduce((a,z)=>a+z.p,0);
+ const note=healthy?'Healthy warnings stayed at '+unchanged+' of '+healthy+' in this set.':'This set has no healthy run.';
+ return '<section class="card target trend-study"><div class="row card-head"><h2>Thermal trend experiment</h2><span class="small">Original → Experimental</span></div>'+
+  (cells?'<div class="target-pair">'+cells+'</div>':'<p class="subnote">Both detectors flagged the same windows in this set.</p>')+
+  '<p class="subnote">'+note+' Across 12 healthy runs in a separate retraining check, false warnings rose from '+all.base+' to '+all.guarded+' of '+all.n.toLocaleString('en-US')+'. The monitor uses the original detector.</p></section>';
+}
 function performancePage(){
  if(comparison)return comparisonPage();
  const rows=evaluation(),sum=(healthy,key)=>rows.filter(r=>r.healthy===healthy).reduce((a,e)=>a+e[key],0);
@@ -26,7 +46,7 @@ function performancePage(){
  const context={test:'The main test covers six fault runs and two healthy controls.',stress:'The stress test pairs a reversed healthy schedule with an unsteady 40% undercharge run.',extra:'This set contains one 6% fouling run. It has no healthy control for estimating false alarms.',validation:'The detector cutoff was calibrated on the healthy runs in this set.'}[split];
  return heading('Detector performance')+performanceNav()+`<p class="section-sub">${context} Each window covers about four minutes.</p><div class="metrics">
  ${metric('Primary recall','activity','blue',pct(p,f),p.toLocaleString()+' of '+f.toLocaleString()+' fault windows')+metric('Confirmed recall','shield-check','teal',pct(c,f),c.toLocaleString()+' of '+f.toLocaleString()+' fault windows')+metric('Primary false alarms','triangle-alert','gold',pct(fp,h),h?fp+' of '+h+' healthy windows':'No healthy windows')+metric('Confirmed false alarms','bell','red',pct(fc,h),h?fc+' of '+h+' healthy windows':'No healthy windows')}
- </div><section class="card"><div class="row card-head"><h2>Results by recorded condition</h2><span class="count">${rows.length} runs</span></div><div class="tablebox"><table><thead><tr><th>Lab condition</th><th>Primary warnings</th><th>Confirmed warnings</th><th>Unconfirmed</th><th></th></tr></thead><tbody>
+ </div>${trendComparison(rows)}<section class="card"><div class="row card-head"><h2>Results by recorded condition</h2><span class="count">${rows.length} runs</span></div><div class="tablebox"><table><thead><tr><th>Lab condition</th><th>Primary warnings</th><th>Confirmed warnings</th><th>Unconfirmed</th><th></th></tr></thead><tbody>
  ${rows.map(({run:r,n,p,c})=>`<tr data-go="1" data-run="${esc(r.id)}"><td>${esc(r.name)}</td><td>${rateBar(p,n)}</td><td>${rateBar(c,n,true)}</td><td>${p-c}</td><td><button class="link">Replay ${icon('chevron-right')}</button></td></tr>`).join('')}</tbody></table></div>
  <div class="subnote">Recall is the share of fault windows flagged. False alarms are flags during healthy windows. The lab supplied the condition names. Use Fault classification to see predictions for specific causes.</div></section>`+footerText()
 }
@@ -47,6 +67,7 @@ function help(){
  <p>A score of ${fmt(data.strong,2)} or higher, or a direct low-flow warning, confirms immediately. A clear window or a break in readings resets the count. Confirmation reflects persistence or signal strength. It cannot establish the cause of a fault.</p>
  <h3>3. Fault diagnosis</h3><p>After confirmation, a classifier checks six fault types and healthy operation. A fault name requires a model score of at least 55% and a lead of 15 percentage points over the runner-up. If the top match is healthy or the evidence is weak, the dashboard shows “Uncertain”. A named fault is a prediction, and the lab condition shown in the run menu is the recorded answer.</p>
  <p>Combined keeps the original Extra Trees diagnosis. When that model is uncertain, at least two of XGBoost, LSTM and the thermal specialist must agree on undercharge or condenser fouling. The average of the agreeing scores must pass the same checks. Changing models leaves both warnings untouched. The combined rule was developed on these recordings.</p>
+ <h3>Thermal trend experiment</h3><p>Performance → Detection compares the original primary warning with an experimental version. It adds a warning when several elevated scores are backed by changes in the chiller’s heat transfer or compressor readings. The monitor marks those extra windows separately. All charts, alarm logs and diagnoses still use the original detector.</p>
  <h3>Reading the timeline</h3><p>Click the chart or move the slider to inspect any window. At 1× the replay advances one window per second. Times are elapsed from the first sample. Gaps in the blue line mark breaks in the recorded measurements. RT means refrigeration tons.</p>
  <p>Use the alarm log for whole episodes and Performance for the comparison across test runs. The confirmed results use the gap-aware rule. All results are from one physical chiller.</p>
  <p><a href="https://doi.org/10.6084/m9.figshare.28435232.v1" target="_blank" rel="noopener">View the RP-1043 data source</a></p>
@@ -96,6 +117,13 @@ function exportCSV(){
   rows=[['run','condition','split','healthy','windows','primary','confirmed','unconfirmed'],...evaluation().map(r=>[r.run.id,r.run.name,split,+r.healthy,r.n,r.p,r.c,r.p-r.c])];
  }
  if(view==='performance'&&comparison)filename=split+'-classification';
+ if(data.trend&&view==='performance'&&!comparison){
+  rows[0].push('experimental_primary','experimental_confirmed','experimental_added','experimental_combined_correct');
+  for(const row of rows.slice(1)){
+   const trial=data.trend.runs[row[0]];
+   row.push(trial.guarded.primary,trial.guarded.confirmed,trial.guarded_added.length,trial.guarded.correct)
+  }
+ }
  rows=diagnosticExport(rows);
  const csv=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8;'}));

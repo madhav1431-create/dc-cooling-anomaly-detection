@@ -22,6 +22,10 @@ st.download_button("Download the CSV template",(ROOT/"ingest/template.csv").read
 st.info("Research use only. These models were trained on one chiller. A confirmed warning can still be wrong.")
 uploaded=st.file_uploader("Sensor readings", type=["csv"])
 method=st.radio("Diagnosis model",["Combined","Extra Trees","Thermal specialist"],horizontal=True)
+trend=st.checkbox("Add thermal trend warnings (experimental)",value=False)
+if trend:
+    st.warning("This mode flags more windows during persistent faults. Across 12 healthy runs in the charge study, "
+               "false warnings increased from 254 to 264 out of 2,537. Compare both modes before interpreting the results.")
 if uploaded is None:
     st.stop()
 try:
@@ -43,7 +47,7 @@ try:
             predict=Specialist().predict
         else:
             predict=None
-        rows=classify(d,predict,method)
+        rows=classify(d,predict,method,trend=trend)
 except (OSError,ValueError,ImportError) as exc:
     st.error("Check the verified model files, packages and input values. "+str(exc))
     st.stop()
@@ -53,12 +57,18 @@ for column,(label,value) in zip(st.columns(4),[
     ("Named faults",sum(bool(r["displayed_fault"]) for r in rows)),
     ("Uncertain",sum(r["diagnosis_status"]=="uncertain" for r in rows))]):
     column.metric(label,value)
+if trend:
+    extra=sum(r["extra_warning"] for r in rows)
+    total=sum(r["warning"] for r in rows)
+    st.info(f"Original primary warnings  {total-extra}  ·  Added by thermal trend  {extra}  ·  Total  {total}")
 st.subheader("Anomaly score and threshold")
 st.line_chart([{k:r[k] for k in ("window","anomaly_score","threshold")} for r in rows],
               x="window",y=["anomaly_score","threshold"],color=["#245FED","#BC5B26"])
 st.subheader("Window results")
-st.dataframe([{k:r[k] for k in ("window","segment","start_s","warning","confirmed",
-                  "diagnosis_status","displayed_fault")} for r in rows], hide_index=True)
+fields=["window","segment","start_s","warning","confirmed","diagnosis_status","displayed_fault"]
+if trend:
+    fields.insert(4,"extra_warning")
+st.dataframe([{k:r[k] for k in fields} for r in rows], hide_index=True)
 buf=io.StringIO()
 writer=csv.DictWriter(buf,fieldnames=list(rows[0]))
 writer.writeheader()

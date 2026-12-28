@@ -55,6 +55,20 @@ python -B -m diagnosis.fit_specialist
 python -B -m diagnosis.robustness
 ```
 
+## Reproduce the thermal trend experiment
+
+Run the following from the project directory after the previous steps. Use a fresh study folder. The two selection commands refuse to overwrite existing results. The first dashboard export supplies the frozen classifier scores for the comparison. The final export below incorporates the new comparison.
+
+```powershell
+python -B -m early.develop
+python -B -m early.select_trend
+python -B -m dashboard.engine --output dashboard/viewer/dist/runs.json
+python -B -m early.evaluate
+python -B -m early.rotations
+```
+
+The [comparison](reports/EARLY.md) covers warning counts, first warnings, confirmation, displayed diagnoses and sensitivity to the selected healthy controls. The optional CSV mode uses the saved primary detector and the selection from `early.select_trend`. The covariance study is needed only for the comparison. The GitHub demo includes the derived results and works offline.
+
 ## Rebuild and check the dashboard
 
 ```powershell

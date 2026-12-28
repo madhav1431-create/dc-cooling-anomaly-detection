@@ -15,6 +15,8 @@ Download the [CSV header](template.csv), add one recording in chronological orde
 - The local app reads the file in memory. The private replay site does not receive it. The raw class scores in the download are available even when the display waits for confirmation.
 - The model assumes one known fault or healthy operation. A refrigerant shortage does not establish why refrigerant is missing. A use on another chiller needs its own labeled validation.
 
+For an optional primary detector comparison, select **Add thermal trend warnings (experimental)** or pass `--trend` on the command line. This requires the [trend selection step](../REPRODUCE.md). The download includes the original score, a flag for each added warning and the resulting secondary decisions. The original detector remains the default because the new mode raised more false warnings in [whole-run checks](../reports/EARLY.md).
+
 For command-line use, supply a new output path. Add `--baseline` for Extra Trees or `--specialist` for just the thermal model. The default is Combined.
 
 ```powershell

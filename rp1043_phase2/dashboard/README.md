@@ -2,6 +2,12 @@
 
 Open [ChillerScope.html](ChillerScope.html) in a browser. It works offline. The dashboard replays 19 recorded experiments on a single chiller. It has no connection to live equipment or automatic control systems.
 
+## Compare the primary detectors
+
+Choose **Performance → Detection**. The thermal trend experiment shows the original and experimental counts side by side. Select **Inspect window 22** for the 10% undercharge example. Switch the evaluation set to **Extra test** to inspect window 17 of the 6% fouling experiment. An amber message marks each extra warning. The main timeline, diagnosis, log and top metrics keep the original decisions. The performance download includes both versions.
+
+[Read about the extra false warnings](../reports/EARLY.md) or try the experimental option in the [local CSV app](../ingest/README.md).
+
 ## Follow a warning to a diagnosis
 
 1. Start at window 145 of the 12% condenser fouling run. The menu shows the known experiment. **Predicted fault** shows the model's answer. Choose **View details** to compare them and see the seven scores. The scores rank the possibilities. They do not measure the chance that a diagnosis is correct.

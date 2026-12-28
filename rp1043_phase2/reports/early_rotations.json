@@ -1,0 +1,262 @@
+[
+  {
+    "train": [
+      "cf20",
+      "cf45",
+      "fwc20",
+      "fwc40",
+      "fwe20",
+      "fwe40",
+      "nc3",
+      "normal cf",
+      "normal cf5",
+      "normal nc",
+      "normal r1",
+      "normal1",
+      "normal2",
+      "rl20",
+      "rl40",
+      "ro20",
+      "ro40"
+    ],
+    "calibration": [
+      "normal cf2",
+      "normal eo",
+      "normal r"
+    ],
+    "controls": [
+      "normal",
+      "normal cf4",
+      "normal cf6"
+    ],
+    "threshold": 0.5183091418022675,
+    "limit": 0.6000000010000001,
+    "runs": {
+      "cf12": {
+        "n": 209,
+        "base": 153,
+        "guarded": 172
+      },
+      "cf6": {
+        "n": 208,
+        "base": 29,
+        "guarded": 36
+      },
+      "normal": {
+        "n": 212,
+        "base": 0,
+        "guarded": 0
+      },
+      "normal cf4": {
+        "n": 211,
+        "base": 0,
+        "guarded": 0
+      },
+      "normal cf6": {
+        "n": 212,
+        "base": 0,
+        "guarded": 0
+      },
+      "rl10": {
+        "n": 211,
+        "base": 77,
+        "guarded": 81
+      }
+    }
+  },
+  {
+    "train": [
+      "cf20",
+      "cf45",
+      "fwc20",
+      "fwc40",
+      "fwe20",
+      "fwe40",
+      "nc3",
+      "normal",
+      "normal cf",
+      "normal cf4",
+      "normal cf5",
+      "normal cf6",
+      "normal2",
+      "rl20",
+      "rl40",
+      "ro20",
+      "ro40"
+    ],
+    "calibration": [
+      "normal nc",
+      "normal r1",
+      "normal1"
+    ],
+    "controls": [
+      "normal r",
+      "normal cf2",
+      "normal eo"
+    ],
+    "threshold": 0.735468273256539,
+    "limit": 0.6343073218850906,
+    "runs": {
+      "cf12": {
+        "n": 209,
+        "base": 24,
+        "guarded": 45
+      },
+      "cf6": {
+        "n": 208,
+        "base": 0,
+        "guarded": 0
+      },
+      "normal cf2": {
+        "n": 210,
+        "base": 0,
+        "guarded": 0
+      },
+      "normal eo": {
+        "n": 212,
+        "base": 0,
+        "guarded": 0
+      },
+      "normal r": {
+        "n": 212,
+        "base": 0,
+        "guarded": 0
+      },
+      "rl10": {
+        "n": 211,
+        "base": 23,
+        "guarded": 25
+      }
+    }
+  },
+  {
+    "train": [
+      "cf20",
+      "cf45",
+      "fwc20",
+      "fwc40",
+      "fwe20",
+      "fwe40",
+      "nc3",
+      "normal",
+      "normal cf2",
+      "normal cf4",
+      "normal cf6",
+      "normal eo",
+      "normal r",
+      "rl20",
+      "rl40",
+      "ro20",
+      "ro40"
+    ],
+    "calibration": [
+      "normal cf",
+      "normal cf5",
+      "normal2"
+    ],
+    "controls": [
+      "normal1",
+      "normal r1",
+      "normal nc"
+    ],
+    "threshold": 0.4901676054329845,
+    "limit": 1.390567356433069,
+    "runs": {
+      "cf12": {
+        "n": 209,
+        "base": 172,
+        "guarded": 172
+      },
+      "cf6": {
+        "n": 208,
+        "base": 65,
+        "guarded": 78
+      },
+      "normal nc": {
+        "n": 212,
+        "base": 0,
+        "guarded": 0
+      },
+      "normal r1": {
+        "n": 208,
+        "base": 37,
+        "guarded": 45
+      },
+      "normal1": {
+        "n": 212,
+        "base": 7,
+        "guarded": 7
+      },
+      "rl10": {
+        "n": 211,
+        "base": 71,
+        "guarded": 74
+      }
+    }
+  },
+  {
+    "train": [
+      "cf20",
+      "cf45",
+      "fwc20",
+      "fwc40",
+      "fwe20",
+      "fwe40",
+      "nc3",
+      "normal cf2",
+      "normal eo",
+      "normal nc",
+      "normal r",
+      "normal r1",
+      "normal1",
+      "rl20",
+      "rl40",
+      "ro20",
+      "ro40"
+    ],
+    "calibration": [
+      "normal",
+      "normal cf4",
+      "normal cf6"
+    ],
+    "controls": [
+      "normal2",
+      "normal cf",
+      "normal cf5"
+    ],
+    "threshold": 0.39948761351583834,
+    "limit": 0.6000000010000001,
+    "runs": {
+      "cf12": {
+        "n": 209,
+        "base": 195,
+        "guarded": 195
+      },
+      "cf6": {
+        "n": 208,
+        "base": 130,
+        "guarded": 154
+      },
+      "normal cf": {
+        "n": 212,
+        "base": 28,
+        "guarded": 31
+      },
+      "normal cf5": {
+        "n": 212,
+        "base": 2,
+        "guarded": 2
+      },
+      "normal2": {
+        "n": 212,
+        "base": 2,
+        "guarded": 2
+      },
+      "rl10": {
+        "n": 211,
+        "base": 79,
+        "guarded": 93
+      }
+    }
+  }
+]

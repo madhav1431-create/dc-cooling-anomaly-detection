@@ -1,6 +1,10 @@
 # ChillerScope · Chiller fault detection and diagnosis
 
-**Latest experiment** · The combined classifier correctly named 53 of 211 mild undercharge windows and 110 of 209 fouling windows, up from 24 and 59. The two original warning stages remain unchanged. These results reuse one laboratory chiller and need independent validation.
+**Latest experiment** · An optional primary warning rule flagged 93 of 211 mild undercharge windows, up from 75, and 51 of 208 very mild fouling windows, up from 38. Extra false warnings in retraining checks keep the original detector as the default.
+
+[Side-by-side detection results](reports/EARLY.md) · [Primary warning counts](reports/early.csv) · [Four retraining checks](reports/early_rotations.json)
+
+**Fault diagnosis** · The combined classifier correctly named 53 of 211 mild undercharge windows and 110 of 209 fouling windows, up from 24 and 59. The two original warning stages remain unchanged. These results reuse one laboratory chiller and need independent validation.
 
 [Results and limitations](reports/COMBINED.md) · [Scores by run](reports/combined.csv) · [Analyze a CSV locally](ingest/README.md) · [Rebuild the project](REPRODUCE.md)
 
