@@ -65,9 +65,10 @@ python -B -m early.select_trend
 python -B -m dashboard.engine --output dashboard/viewer/dist/runs.json
 python -B -m early.evaluate
 python -B -m early.rotations
+python -B -m early.assess
 ```
 
-The [comparison](reports/EARLY.md) covers warning counts, first warnings, confirmation, displayed diagnoses and sensitivity to the selected healthy controls. The optional CSV mode uses the saved primary detector and the selection from `early.select_trend`. The covariance study is needed only for the comparison. The GitHub demo includes the derived results and works offline.
+The [thermal filter evaluation](reports/CONSISTENCY.md) replays 26 refits on one machine. The first four use saved charge scores. The remaining models are refitted as needed. The earlier [comparison](reports/EARLY.md) covers warning counts, first warnings, confirmation, displayed diagnoses and sensitivity to the selected healthy controls. The optional CSV mode uses the saved primary detector and the selection from `early.select_trend`. The covariance study is needed only for the comparison. The GitHub demo includes the derived results and works offline.
 
 ## Rebuild and check the dashboard
 

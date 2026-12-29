@@ -108,7 +108,9 @@ function recent(){
 function update(){
  const w=cur();$('metrics').innerHTML=currentMetrics();drawReadings();recent();
  updateDiagnosis(w);
- $('trend-note').hidden=!data.trend?.runs[run.id]?.guarded_added.includes(w.index);
+ const trend=data.trend?.runs[run.id],withheld=trend?.filtered?.includes(w.index);
+ $('trend-note').hidden=!(withheld||trend?.guarded_added.includes(w.index));
+ $('trend-note').textContent=withheld?'Filtered in the experiment · The heat readings disagree. This monitor shows the original warning and diagnosis.':'Experimental warning · Recent scores stayed high and thermal readings agreed. The original detector is clear for this window.';
  $('metrics').querySelector('.metric').title='Score '+fmt(w.score,6)+' / threshold '+fmt(data.threshold,6);
  let brief=document.getElementById('summary');
  if(!brief){brief=document.createElement('div');brief.id='summary';brief.className='inline';$('plot').before(brief)}

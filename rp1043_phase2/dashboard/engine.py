@@ -141,8 +141,27 @@ def experiment(runs,threshold):
                 or row["guarded"]["primary"]!=row["base"]["primary"]+len(set(added))
                 or any(i<1 or i>len(windows) or windows[i-1]["warning"] for i in added)):
             raise ValueError("Stale trend comparison for "+r["id"])
-    return dict(controls=study["controls"],runs={name:{k:row[k] for k in
+    result=dict(controls=study["controls"],runs={name:{k:row[k] for k in
                 ("base","guarded","guarded_added")} for name,row in rows.items()})
+    checked=HERE/"reports"/"consistency.json"
+    if checked.is_file():
+        audit=json.loads(checked.read_bytes())
+        if audit["source"]!=digest((HERE/"early/consistency.py").read_bytes()):
+            raise ValueError("Rebuild the consistency comparison")
+        results=audit["studies"]
+        fixed=results["fixed"]["rows"]
+        if set(r["run"] for r in fixed)!=set(rows):
+            raise ValueError("Incomplete consistency replay")
+        for item in fixed:
+            rid=item["run"]
+            raw=rows[rid]
+            if (item["before"]!=raw["guarded"] or item["n"]!=raw["n"] or
+                    (not raw["healthy"] and item["before"]!=item["after"]) or
+                    item["previous"]-item["checked"]!=len(item["filtered"])):
+                raise ValueError("Inconsistent filter comparison for "+rid)
+            result["runs"][rid].update(checked=item["after"],filtered=item["filtered"])
+        result["checks"]={key:results[key]["controls"] for key in ("charge","rotation","pairs")}
+    return result
 
 
 def build_data():

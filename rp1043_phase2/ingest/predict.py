@@ -76,14 +76,18 @@ def _detector():
     return detector, policy
 
 
-def classify(d, predict=None, model_name="Extra Trees", decide=None, *, trend=False):
+def classify(d, predict=None, model_name="Extra Trees", decide=None, *, trend=False, filter_trend=True):
     """Use read_csv output. Optional predict(d) returns seven scores per window in CLASSES order."""
     from diagnosis.replay import Diagnosis
 
     detector, policy = _detector()
     d = {k: d[k] for k in ("x", "time_s", "run", "segment", "row")}
     original = scores = detector.scores(d)
-    if trend:
+    reason = np.full(len(scores), "", dtype="<U32")
+    if trend and filter_trend:
+        from early.consistency import CheckedTrend
+        scores, _, reason = CheckedTrend().assess(d, original, detector.threshold, detector.estimators[0])
+    elif trend:
         from early.guard import GuardedTrend
         scores = GuardedTrend().extend(d, original, detector.threshold, detector.estimators[0]["ref"])
     if predict is None:
@@ -97,7 +101,9 @@ def classify(d, predict=None, model_name="Extra Trees", decide=None, *, trend=Fa
     rows = []
     for i, (score, p) in enumerate(zip(scores, prob, strict=True)):
         x, t, seg, row = d["x"][i], d["time_s"][i], int(d["segment"][i]), int(d["row"][i])
-        event = policy.update(score, x, t, str(d["run"][i]), row, seg)
+        # A filtered warning clears the sequence. Keep the actual score for the chart and export.
+        decision_score = detector.threshold if reason[i] else score
+        event = policy.update(decision_score, x, t, str(d["run"][i]), row, seg)
         warning, confirmed = event.original.warning, event.gap_confirmed
         state = decide(p, warning, confirmed)
         name = NAMES[int(p.argmax())]
@@ -107,7 +113,11 @@ def classify(d, predict=None, model_name="Extra Trees", decide=None, *, trend=Fa
                          displayed_fault=name if state == "identified" else "", raw_top_class=name,
                          **{"score_"+k: v for k, v in zip(CLASSES, p, strict=True)}))
         if trend:
-            rows[-1].update(primary_mode="Thermal trend (experimental)", original_score=original[i],
+            mode = "Thermal trend with consistency check" if filter_trend else "Earlier thermal trend"
+            rows[-1].update(primary_mode=mode, original_score=original[i],
+                            original_warning=bool(original[i] > detector.threshold),
+                            unfiltered_warning=bool(score > detector.threshold),
+                            filtered=bool(reason[i]), filter_reason=str(reason[i]),
                             extra_warning=bool(warning and original[i] <= detector.threshold))
     return rows
 
@@ -130,14 +140,16 @@ def main():
     parser.add_argument("input", type=Path, nargs="?")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--template", type=Path, help="Write a header-only input example and exit")
-    parser.add_argument("--trend", action="store_true", help="Enable experimental thermal trend warnings")
+    detectors = parser.add_mutually_exclusive_group()
+    detectors.add_argument("--trend", action="store_true", help="Enable experimental thermal trend with consistency checks")
+    detectors.add_argument("--unfiltered-trend", action="store_true", help="Reproduce the earlier thermal trend detector")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--specialist", action="store_true", help="Use only the thermal specialist for diagnosis")
     modes.add_argument("--baseline", action="store_true", help="Use only Extra Trees for diagnosis")
     args = parser.parse_args()
     try:
         if args.template is not None:
-            if args.input or args.output or args.trend or args.specialist or args.baseline or args.template.suffix.lower() != ".csv":
+            if args.input or args.output or args.trend or args.unfiltered_trend or args.specialist or args.baseline or args.template.suffix.lower() != ".csv":
                 parser.error("Use --template with just a new .csv path")
             with args.template.open("x", newline="", encoding="utf-8") as stream:
                 csv.writer(stream).writerow(HEADER)
@@ -145,16 +157,17 @@ def main():
         if not args.input or not args.output:
             parser.error("Use an input file and --output predictions.csv")
         d, counts = read_csv(args.input)
+        mode = dict(trend=args.trend or args.unfiltered_trend, filter_trend=not args.unfiltered_trend)
         if args.specialist:
             from diagnosis.specialist import Specialist
-            records = classify(d, predict=Specialist().predict, model_name="Thermal specialist", trend=args.trend)
+            records = classify(d, predict=Specialist().predict, model_name="Thermal specialist", **mode)
         elif args.baseline:
-            records = classify(d, trend=args.trend)
+            records = classify(d, **mode)
         else:
             from diagnosis.combined import Combined
-            records = classify(d, predict=Combined().predict, model_name="Combined", trend=args.trend)
+            records = classify(d, predict=Combined().predict, model_name="Combined", **mode)
         export_csv(args.output, records)
-        print(json.dumps(dict(**counts, warnings=sum(r["warning"] for r in records),
+        print(json.dumps(dict(**counts, filtered=sum(bool(r.get("filtered")) for r in records), warnings=sum(r["warning"] for r in records),
                               confirmed=sum(r["confirmed"] for r in records),
                               named=sum(bool(r["displayed_fault"]) for r in records))))
     except (ValueError, OSError, csv.Error) as err:

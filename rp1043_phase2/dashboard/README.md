@@ -6,7 +6,9 @@ Open [ChillerScope.html](ChillerScope.html) in a browser. It works offline. The 
 
 Choose **Performance → Detection**. The thermal trend experiment shows the original and experimental counts side by side. Select **Inspect window 22** for the 10% undercharge example. Switch the evaluation set to **Extra test** to inspect window 17 of the 6% fouling experiment. An amber message marks each extra warning. The main timeline, diagnosis, log and top metrics keep the original decisions. The performance download includes both versions.
 
-[Read about the extra false warnings](../reports/EARLY.md) or try the experimental option in the [local CSV app](../ingest/README.md).
+Switch to **Stress test** and select **Inspect window 195**. The experimental filter withholds the warning shown by the original monitor. Expand **False warnings before and after filtering** under Detection to compare the healthy recordings.
+
+[Review the consistency check](../reports/CONSISTENCY.md) or try the experimental option in the [local CSV app](../ingest/README.md).
 
 ## Follow a warning to a diagnosis
 
