@@ -22,22 +22,38 @@ function evaluation(){
 function trendComparison(rows){
  const study=data.trend;
  if(!study)return '';
- const faults=rows.filter(z=>!z.healthy),all=study.controls;
+ const faults=rows.filter(z=>!z.healthy);
  const targets=faults.filter(z=>study.runs[z.run.id].guarded_added.length);
  const cells=targets.map(({run:r,n})=>{
-  const {base,guarded,guarded_added}=study.runs[r.id];
-  return '<div><b>'+esc(r.name)+'</b><div class="target-count">'+base.primary+' → <strong>'+guarded.primary+'</strong> <small>of '+n+' flagged</small></div>'+
-   '<p>'+pct(base.primary,n)+' → '+pct(guarded.primary,n)+' · First warning stays at window '+base.first+'</p>'+
-   '<p>Confirmed '+base.confirmed+' → '+guarded.confirmed+' · Correct names with Combined '+base.correct+' → '+guarded.correct+'</p>'+
+  const {base,guarded,guarded_added,checked=guarded}=study.runs[r.id];
+  return '<div><b>'+esc(r.name)+'</b><div class="target-count">'+base.primary+' → <strong>'+checked.primary+'</strong> <small>of '+n+' flagged</small></div>'+
+   '<p>'+pct(base.primary,n)+' → '+pct(checked.primary,n)+' · First warning stays at window '+base.first+'</p>'+
+   '<p>Confirmed '+base.confirmed+' → '+checked.confirmed+' · Correct names with Combined '+base.correct+' → '+checked.correct+'</p>'+
    '<button class="link" data-replay="'+esc(r.id)+'" data-window="'+guarded_added[0]+'">Inspect window '+guarded_added[0]+' '+icon('chevron-right')+'</button></div>';
  }).join('');
  const controls=rows.filter(z=>z.healthy);
  const healthy=controls.reduce((a,z)=>a+z.n,0);
- const unchanged=controls.reduce((a,z)=>a+z.p,0);
- const note=healthy?'Healthy warnings stayed at '+unchanged+' of '+healthy+' in this set.':'This set has no healthy run.';
- return '<section class="card target trend-study"><div class="row card-head"><h2>Thermal trend experiment</h2><span class="small">Original → Experimental</span></div>'+
-  (cells?'<div class="target-pair">'+cells+'</div>':'<p class="subnote">Both detectors flagged the same windows in this set.</p>')+
-  '<p class="subnote">'+note+' Across 12 healthy runs in a separate retraining check, false warnings rose from '+all.base+' to '+all.guarded+' of '+all.n.toLocaleString('en-US')+'. The monitor uses the original detector.</p></section>';
+ const change=controls.find(z=>study.runs[z.run.id].filtered?.length);
+ const raw=controls.reduce((a,z)=>a+study.runs[z.run.id].guarded.primary,0);
+ let note=healthy?'Healthy warnings stayed at '+raw+' of '+healthy+' in this set.':'This set has no healthy run.';
+ let example='';
+ if(change){
+  const r=study.runs[change.run.id];
+  note='This healthy run had '+r.guarded.episodes+' warning episodes in both modes. The check filtered '+r.filtered.length+' windows during a heat imbalance.';
+  example='<div class="target-pair"><div><b>False warnings · Reversed schedule</b><div class="target-count">'+r.guarded.primary+' → <strong>'+r.checked.primary+'</strong> <small>of '+healthy+' healthy windows</small></div>'+
+    '<p>Confirmed '+r.guarded.confirmed+' → '+r.checked.confirmed+' · Wrong names '+r.guarded.wrong+' → '+r.checked.wrong+'</p>'+
+    '<button class="link" data-replay="'+esc(change.run.id)+'" data-window="'+r.filtered[0]+'">Inspect window '+r.filtered[0]+' '+icon('chevron-right')+'</button></div></div>';
+ }
+ const checks=study.checks;
+ const table=checks?'<details class="trend-checks" open><summary>False warnings before and after filtering</summary>'+
+   '<div class="tablebox"><table><thead><tr><th>Retraining check</th><th>Earlier trend</th><th>With filter</th><th>Episodes</th></tr></thead><tbody>'+
+   [['charge','Charge levels'],['rotation','Fixed faults'],['pairs','Six new splits']].map(([key,label])=>{
+     const c=checks[key];
+     return '<tr><td>'+label+'</td><td>'+c.previous+' · '+pct(c.previous,c.n)+'</td><td><b>'+c.checked+' · '+pct(c.checked,c.n)+'</b></td><td>'+c.episodes_before+' → '+c.episodes_after+'</td></tr>'
+   }).join('')+'</tbody></table></div><p class="subnote">Each row reuses 2,537 healthy windows on one chiller. All previously detected fault windows were retained. Results varied across training splits.</p></details>':'';
+ return '<section class="card target trend-study"><div class="row card-head"><h2>Thermal trend experiment</h2><span class="small">'+(change?'Trend → Filtered trend':'Original → Filtered trend')+'</span></div>'+
+  (cells?'<div class="target-pair">'+cells+'</div>':example||'<p class="subnote">All detectors flagged the same windows in this set.</p>')+
+  '<p class="subnote">'+note+' The monitor uses the original detector.</p>'+table+'</section>';
 }
 function performancePage(){
  if(comparison)return comparisonPage();
@@ -67,7 +83,7 @@ function help(){
  <p>A score of ${fmt(data.strong,2)} or higher, or a direct low-flow warning, confirms immediately. A clear window or a break in readings resets the count. Confirmation reflects persistence or signal strength. It cannot establish the cause of a fault.</p>
  <h3>3. Fault diagnosis</h3><p>After confirmation, a classifier checks six fault types and healthy operation. A fault name requires a model score of at least 55% and a lead of 15 percentage points over the runner-up. If the top match is healthy or the evidence is weak, the dashboard shows “Uncertain”. A named fault is a prediction, and the lab condition shown in the run menu is the recorded answer.</p>
  <p>Combined keeps the original Extra Trees diagnosis. When that model is uncertain, at least two of XGBoost, LSTM and the thermal specialist must agree on undercharge or condenser fouling. The average of the agreeing scores must pass the same checks. Changing models leaves both warnings untouched. The combined rule was developed on these recordings.</p>
- <h3>Thermal trend experiment</h3><p>Performance → Detection compares the original primary warning with an experimental version. It adds a warning when several elevated scores are backed by changes in the chiller’s heat transfer or compressor readings. The monitor marks those extra windows separately. All charts, alarm logs and diagnoses still use the original detector.</p>
+ <h3>Thermal trend experiment</h3><p>Performance → Detection compares the original primary warning with an experimental version. It adds a warning when several elevated scores are backed by changes in the chiller’s heat transfer or compressor readings. A consistency check can withhold a warning if thermal readings disagree over successive windows. The monitor labels both added and filtered windows separately. All charts, alarm logs and diagnoses still use the original detector.</p>
  <h3>Reading the timeline</h3><p>Click the chart or move the slider to inspect any window. At 1× the replay advances one window per second. Times are elapsed from the first sample. Gaps in the blue line mark breaks in the recorded measurements. RT means refrigeration tons.</p>
  <p>Use the alarm log for whole episodes and Performance for the comparison across test runs. The confirmed results use the gap-aware rule. All results are from one physical chiller.</p>
  <p><a href="https://doi.org/10.6084/m9.figshare.28435232.v1" target="_blank" rel="noopener">View the RP-1043 data source</a></p>
@@ -118,10 +134,10 @@ function exportCSV(){
  }
  if(view==='performance'&&comparison)filename=split+'-classification';
  if(data.trend&&view==='performance'&&!comparison){
-  rows[0].push('experimental_primary','experimental_confirmed','experimental_added','experimental_combined_correct');
+  rows[0].push('experimental_primary','experimental_confirmed','experimental_added','experimental_combined_correct','filtered_primary','filtered_confirmed','filtered_windows');
   for(const row of rows.slice(1)){
    const trial=data.trend.runs[row[0]];
-   row.push(trial.guarded.primary,trial.guarded.confirmed,trial.guarded_added.length,trial.guarded.correct)
+   row.push(trial.guarded.primary,trial.guarded.confirmed,trial.guarded_added.length,trial.guarded.correct,trial.checked?.primary??'',trial.checked?.confirmed??'',trial.filtered?.length??'')
   }
  }
  rows=diagnosticExport(rows);

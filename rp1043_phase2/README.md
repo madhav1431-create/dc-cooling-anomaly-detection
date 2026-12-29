@@ -1,6 +1,8 @@
 # ChillerScope · Chiller fault detection and diagnosis
 
-**Latest experiment** · An optional primary warning rule flagged 93 of 211 mild undercharge windows, up from 75, and 51 of 208 very mild fouling windows, up from 38. Extra false warnings in retraining checks keep the original detector as the default.
+**Latest experiment** · The optional thermal consistency filter cut false warnings from 264 to 240 in charge refits and from 87 to 75 with fixed training faults. It preserved every previously detected mild fault window on this chiller. Three additional control comparisons showed no reduction. [Results, research and limitations](reports/CONSISTENCY.md) · [Run counts](reports/consistency.csv)
+
+**Earlier detector** · An optional primary warning rule flagged 93 of 211 mild undercharge windows, up from 75, and 51 of 208 very mild fouling windows, up from 38. Extra false warnings in retraining checks keep the original detector as the default.
 
 [Side-by-side detection results](reports/EARLY.md) · [Primary warning counts](reports/early.csv) · [Four retraining checks](reports/early_rotations.json)
 

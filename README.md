@@ -4,19 +4,36 @@ This project follows two studies. Phase 1 explores anomaly detection on Marconi1
 
 ## Phase 2 · ChillerScope
 
-### Primary detection comparison
+### How the detectors compare
 
-The experimental thermal trend check flags more windows during mild faults. The original detector remains the default because the new rule also flags more healthy windows after retraining.
+**The original detector remains the default.** The optional filter checks for conflicting temperature and heat flow readings before passing a warning to the confirmation step. It kept every fault window the earlier thermal trend detector caught in the replay and 26 retraining runs. False warnings fell in two of five retraining comparisons.
 
-| Recorded condition | Original warnings | With thermal trend | Correct names before → after |
+#### Fault windows flagged
+
+| Recorded condition | Original | Thermal trend | Trend with filter |
 |---|---:|---:|---:|
-| 10% refrigerant undercharge | 75/211 (35.5%) | 93/211 (44.1%) | 53 → 69 |
-| 6% condenser fouling | 38/208 (18.3%) | 51/208 (24.5%) | 5 → 6 |
-| 12% condenser fouling | 163/209 (78.0%) | 174/209 (83.3%) | 110 → 116 |
+| 10% refrigerant undercharge | 75/211 (35.5%) | 93/211 (44.1%) | **93/211 (44.1%)** |
+| 6% condenser fouling | 38/208 (18.3%) | 51/208 (24.5%) | **51/208 (24.5%)** |
+| 12% condenser fouling | 163/209 (78.0%) | 174/209 (83.3%) | **174/209 (83.3%)** |
 
-The first warning stayed at the same time in each recording. False warnings in the 12 healthy charge-study runs increased from 254 to 264 out of 2,537. Each fault row represents one lab run. [Full comparison and limitations](rp1043_phase2/reports/EARLY.md) · [Downloadable results](rp1043_phase2/reports/early.csv)
+Each row represents one lab recording. A window lasts about four minutes. The first warning arrived at the same time in all three versions. The thermal trend column uses the earlier detector with its thermal check enabled.
 
-Choose **Performance → Detection** in the offline dashboard. Switch to **Extra test** for the 6% example. The [local app](rp1043_phase2/ingest/README.md) also supports the experimental rule on new recordings.
+Detecting a fault and naming it are separate steps. On the three runs above, the original detector led to 53, 5 and 110 correct names, respectively. Both trend versions led to 69, 6 and 116. For 6% fouling, only 6 of the 51 flagged windows received the correct name.
+
+#### False warnings on healthy windows
+
+| Evaluation | Original | Thermal trend | Trend with filter |
+|---|---:|---:|---:|
+| Main test | 0/423 | 0/423 | **0/423** |
+| Reversed operating schedule | 11/213 | 11/213 | **7/213** |
+| Retraining with different charge levels | 254/2,537 | 264/2,537 | **240/2,537** |
+| Retraining with fixed fault examples | 76/2,537 | 87/2,537 | **75/2,537** |
+
+On the reversed schedule, all four warning episodes still started. The filter shortened one episode and reduced confirmed false warnings from four windows to zero. In three other retraining comparisons, the healthy controls stayed at 293/5,074, 190/2,537 and 292/2,537. These checks reuse recordings from one chiller. The results need independent validation.
+
+[Full filter comparison](rp1043_phase2/reports/CONSISTENCY.md) · [Per-run CSV](rp1043_phase2/reports/consistency.csv) · [Original trend study](rp1043_phase2/reports/EARLY.md)
+
+Choose **Performance → Detection** in the offline replay. Select **Stress test → Inspect window 195** to see a filtered warning, or **Extra test** for 6% fouling. The [local CSV app](rp1043_phase2/ingest/README.md) lets you switch the detector and filter on or off.
 
 ### Fault diagnosis and replay
 
@@ -28,7 +45,7 @@ Choose **Performance → Detection** in the offline dashboard. Switch to **Extra
 
 The combined rule increased correct names from 24 to 53 of 211 undercharge windows and from 59 to 110 of 209 fouling windows. The dashboard named 916 of 1,266 actual fault windows correctly on the main replay. It kept the primary warning and confirmation checks unchanged.
 
-**Limits.** These are four-minute windows from one research chiller. The combined method was developed after inspecting earlier test results. Four consecutive healthy windows received incorrect names during the stress test. Reliable diagnosis on other machines is still an open question.
+**Limits.** These are four-minute windows from one research chiller. The combined method was developed after inspecting earlier test results. The original detector and the earlier trend mode each produced four incorrect names on consecutive healthy windows in the stress test. Reliable diagnosis on other machines is still an open question.
 
 The [Phase 2 directory](rp1043_phase2/) includes the comparison of supervised and unsupervised detectors, the four original classifiers, the thermal specialist and the combined rule. The [source recordings](https://doi.org/10.6084/m9.figshare.28435232.v1) and fitted models are excluded from this repository.
 

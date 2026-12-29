@@ -1,0 +1,181 @@
+study,fold,run,healthy,n,previous,checked,episodes_before,episodes_after,confirmed_before,confirmed_after,lost,changed_confirmations,added_removed
+fixed,validation,cf30,False,212,212,212,2,2,210,210,0,0,0
+fixed,validation,fwc30,False,212,212,212,1,1,212,212,0,0,0
+fixed,validation,fwe30,False,212,212,212,1,1,212,212,0,0,0
+fixed,validation,nc2,False,211,210,210,4,4,204,204,0,0,0
+fixed,validation,normal cf2,True,210,0,0,0,0,0,0,0,0,0
+fixed,validation,normal r,True,212,4,4,2,2,4,4,0,0,0
+fixed,validation,rl30,False,209,202,202,7,7,197,197,0,0,0
+fixed,validation,ro30,False,212,212,212,1,1,210,210,0,0,0
+fixed,test,cf12,False,209,174,174,11,11,160,160,0,0,0
+fixed,test,fwc10,False,212,212,212,1,1,212,212,0,0,0
+fixed,test,fwe10,False,208,208,208,8,8,208,208,0,0,0
+fixed,test,nc1,False,214,210,210,1,1,208,208,0,0,0
+fixed,test,normal,True,212,0,0,0,0,0,0,0,0,0
+fixed,test,normal cf4,True,211,0,0,0,0,0,0,0,0,0
+fixed,test,rl10,False,211,93,93,6,6,91,91,0,0,0
+fixed,test,ro10,False,212,212,212,1,1,210,210,0,0,0
+fixed,extra,cf6,False,208,51,51,8,8,41,41,0,0,0
+fixed,stress,normal b,True,213,11,7,4,4,4,0,4,4,0
+fixed,stress,rl40 alt--many unsteady tests,False,212,208,208,1,1,206,206,0,0,0
+charge,10,normal,True,212,0,0,0,0,0,0,0,0,0
+charge,10,normal cf4,True,211,0,0,0,0,0,0,0,0,0
+charge,10,normal cf6,True,212,0,0,0,0,0,0,0,0,0
+charge,10,rl10,False,211,77,77,4,4,77,77,0,0,0
+charge,20,normal cf2,True,210,0,0,0,0,0,0,0,0,0
+charge,20,normal eo,True,212,0,0,0,0,0,0,0,0,0
+charge,20,normal r,True,212,150,144,9,9,141,135,6,6,0
+charge,20,rl20,False,212,58,58,2,2,54,54,0,0,0
+charge,30,normal nc,True,212,0,0,0,0,0,0,0,0,0
+charge,30,normal r1,True,208,30,30,4,4,24,24,0,0,0
+charge,30,normal1,True,212,0,0,0,0,0,0,0,0,0
+charge,30,rl30,False,209,200,200,7,7,197,197,0,0,0
+charge,40,normal cf,True,212,55,37,8,7,51,33,18,18,2
+charge,40,normal cf5,True,212,2,2,1,1,2,2,0,0,0
+charge,40,normal2,True,212,27,27,5,5,25,25,0,0,0
+charge,40,rl40,False,205,201,201,12,12,193,193,0,0,0
+charge,40,rl40 alt--many unsteady tests,False,212,209,209,1,1,207,207,0,0,0
+rotation,1,cf12,False,209,172,172,14,14,157,157,0,0,0
+rotation,1,cf6,False,208,36,36,5,5,30,30,0,0,0
+rotation,1,normal,True,212,0,0,0,0,0,0,0,0,0
+rotation,1,normal cf4,True,211,0,0,0,0,0,0,0,0,0
+rotation,1,normal cf6,True,212,0,0,0,0,0,0,0,0,0
+rotation,1,rl10,False,211,81,81,4,4,81,81,0,0,0
+rotation,2,cf12,False,209,45,45,5,5,40,40,0,0,0
+rotation,2,cf6,False,208,0,0,0,0,0,0,0,0,0
+rotation,2,normal cf2,True,210,0,0,0,0,0,0,0,0,0
+rotation,2,normal eo,True,212,0,0,0,0,0,0,0,0,0
+rotation,2,normal r,True,212,0,0,0,0,0,0,0,0,0
+rotation,2,rl10,False,211,25,25,4,4,25,25,0,0,0
+rotation,3,cf12,False,209,172,172,9,9,164,164,0,0,0
+rotation,3,cf6,False,208,78,78,7,7,70,70,0,0,0
+rotation,3,normal nc,True,212,0,0,0,0,0,0,0,0,0
+rotation,3,normal r1,True,208,45,45,7,7,38,38,0,0,0
+rotation,3,normal1,True,212,7,7,3,3,3,3,0,0,0
+rotation,3,rl10,False,211,74,74,6,6,71,71,0,0,0
+rotation,4,cf12,False,209,195,195,10,10,183,183,0,0,0
+rotation,4,cf6,False,208,154,154,8,8,140,140,0,0,0
+rotation,4,normal cf,True,212,31,19,9,5,24,15,12,9,3
+rotation,4,normal cf5,True,212,2,2,1,1,2,2,0,0,0
+rotation,4,normal2,True,212,2,2,1,1,0,0,0,0,0
+rotation,4,rl10,False,211,93,93,7,7,89,89,0,0,0
+alternate,1-3,cf12,False,209,20,20,5,5,14,14,0,0,0
+alternate,1-3,cf6,False,208,0,0,0,0,0,0,0,0,0
+alternate,1-3,normal,True,212,0,0,0,0,0,0,0,0,0
+alternate,1-3,normal b,True,213,1,1,1,1,0,0,0,0,0
+alternate,1-3,normal cf4,True,211,0,0,0,0,0,0,0,0,0
+alternate,1-3,normal cf6,True,212,0,0,0,0,0,0,0,0,0
+alternate,1-3,rl10,False,211,19,19,4,4,19,19,0,0,0
+alternate,2-4,cf12,False,209,183,183,12,12,169,169,0,0,0
+alternate,2-4,cf6,False,208,107,107,8,8,99,99,0,0,0
+alternate,2-4,normal b,True,213,36,36,6,6,28,28,0,0,0
+alternate,2-4,normal cf2,True,210,0,0,0,0,0,0,0,0,0
+alternate,2-4,normal eo,True,212,0,0,0,0,0,0,0,0,0
+alternate,2-4,normal r,True,212,53,53,3,3,53,53,0,0,0
+alternate,2-4,rl10,False,211,124,124,8,8,122,122,0,0,0
+alternate,3-1,cf12,False,209,122,122,11,11,113,113,0,0,0
+alternate,3-1,cf6,False,208,0,0,0,0,0,0,0,0,0
+alternate,3-1,normal b,True,213,6,2,1,1,4,0,4,4,0
+alternate,3-1,normal nc,True,212,0,0,0,0,0,0,0,0,0
+alternate,3-1,normal r1,True,208,29,29,2,2,25,25,0,0,0
+alternate,3-1,normal1,True,212,6,6,1,1,6,6,0,0,0
+alternate,3-1,rl10,False,211,49,49,4,4,49,49,0,0,0
+alternate,4-2,cf12,False,209,157,157,12,12,147,147,0,0,0
+alternate,4-2,cf6,False,208,34,34,5,5,32,32,0,0,0
+alternate,4-2,normal b,True,213,14,14,2,2,10,10,0,0,0
+alternate,4-2,normal cf,True,212,0,0,0,0,0,0,0,0,0
+alternate,4-2,normal cf5,True,212,0,0,0,0,0,0,0,0,0
+alternate,4-2,normal2,True,212,0,0,0,0,0,0,0,0,0
+alternate,4-2,rl10,False,211,72,72,7,7,72,72,0,0,0
+alternate,1-4,cf12,False,209,192,192,10,10,180,180,0,0,0
+alternate,1-4,cf6,False,208,145,145,10,10,129,129,0,0,0
+alternate,1-4,normal,True,212,0,0,0,0,0,0,0,0,0
+alternate,1-4,normal b,True,213,36,36,7,7,25,25,0,0,0
+alternate,1-4,normal cf4,True,211,0,0,0,0,0,0,0,0,0
+alternate,1-4,normal cf6,True,212,0,0,0,0,0,0,0,0,0
+alternate,1-4,rl10,False,211,80,80,8,8,75,75,0,0,0
+alternate,2-1,cf12,False,209,192,192,12,12,175,175,0,0,0
+alternate,2-1,cf6,False,208,118,118,8,8,109,109,0,0,0
+alternate,2-1,normal b,True,213,85,75,15,13,65,57,10,8,0
+alternate,2-1,normal cf2,True,210,3,3,1,1,1,1,0,0,0
+alternate,2-1,normal eo,True,212,33,33,6,6,31,31,0,0,0
+alternate,2-1,normal r,True,212,123,123,9,9,115,115,0,0,0
+alternate,2-1,rl10,False,211,125,125,5,5,121,121,0,0,0
+alternate,3-2,cf12,False,209,118,118,11,11,103,103,0,0,0
+alternate,3-2,cf6,False,208,2,2,1,1,0,0,0,0,0
+alternate,3-2,normal b,True,213,15,11,3,3,13,9,4,4,0
+alternate,3-2,normal nc,True,212,0,0,0,0,0,0,0,0,0
+alternate,3-2,normal r1,True,208,46,46,6,6,38,38,0,0,0
+alternate,3-2,normal1,True,212,0,0,0,0,0,0,0,0,0
+alternate,3-2,rl10,False,211,58,58,6,6,55,55,0,0,0
+alternate,4-3,cf12,False,209,75,75,7,7,71,71,0,0,0
+alternate,4-3,cf6,False,208,1,1,1,1,0,0,0,0,0
+alternate,4-3,normal b,True,213,3,3,1,1,1,1,0,0,0
+alternate,4-3,normal cf,True,212,0,0,0,0,0,0,0,0,0
+alternate,4-3,normal cf5,True,212,0,0,0,0,0,0,0,0,0
+alternate,4-3,normal2,True,212,0,0,0,0,0,0,0,0,0
+alternate,4-3,rl10,False,211,32,32,5,5,30,30,0,0,0
+mixed,1,cf12,False,209,151,151,11,11,140,140,0,0,0
+mixed,1,cf6,False,208,0,0,0,0,0,0,0,0,0
+mixed,1,normal,True,212,21,21,4,4,21,21,0,0,0
+mixed,1,normal b,True,213,3,2,1,1,1,0,1,1,0
+mixed,1,normal r1,True,208,12,12,2,2,12,12,0,0,0
+mixed,1,normal1,True,212,20,20,3,3,20,20,0,0,0
+mixed,1,rl10,False,211,82,82,6,6,80,80,0,0,0
+mixed,2,cf12,False,209,191,191,9,9,181,181,0,0,0
+mixed,2,cf6,False,208,139,139,7,7,134,134,0,0,0
+mixed,2,normal b,True,213,58,58,14,14,42,42,0,0,0
+mixed,2,normal cf5,True,212,7,7,2,2,5,5,0,0,0
+mixed,2,normal r,True,212,110,110,10,10,103,103,0,0,0
+mixed,2,normal2,True,212,0,0,0,0,0,0,0,0,0
+mixed,2,rl10,False,211,146,146,4,4,144,144,0,0,0
+mixed,3,cf12,False,209,171,171,14,14,152,152,0,0,0
+mixed,3,cf6,False,208,72,72,10,10,62,62,0,0,0
+mixed,3,normal b,True,213,58,54,12,10,38,36,4,2,0
+mixed,3,normal cf2,True,210,0,0,0,0,0,0,0,0,0
+mixed,3,normal cf6,True,212,0,0,0,0,0,0,0,0,0
+mixed,3,normal eo,True,212,20,20,2,2,20,20,0,0,0
+mixed,3,rl10,False,211,73,73,4,4,73,73,0,0,0
+mixed,4,cf12,False,209,19,19,5,5,13,13,0,0,0
+mixed,4,cf6,False,208,0,0,0,0,0,0,0,0,0
+mixed,4,normal b,True,213,0,0,0,0,0,0,0,0,0
+mixed,4,normal cf,True,212,0,0,0,0,0,0,0,0,0
+mixed,4,normal cf4,True,211,0,0,0,0,0,0,0,0,0
+mixed,4,normal nc,True,212,0,0,0,0,0,0,0,0,0
+mixed,4,rl10,False,211,16,16,4,4,16,16,0,0,0
+pairs,1,cf12,False,209,188,188,11,11,173,173,0,0,0
+pairs,1,cf6,False,208,65,65,12,12,55,55,0,0,0
+pairs,1,normal b,True,213,32,28,8,8,21,17,4,4,0
+pairs,1,normal cf4,True,211,0,0,0,0,0,0,0,0,0
+pairs,1,normal1,True,212,14,14,1,1,12,12,0,0,0
+pairs,1,rl10,False,211,85,85,6,6,83,83,0,0,0
+pairs,2,cf12,False,209,181,181,10,10,168,168,0,0,0
+pairs,2,cf6,False,208,45,45,6,6,38,38,0,0,0
+pairs,2,normal b,True,213,28,24,7,7,16,12,4,4,0
+pairs,2,normal nc,True,212,0,0,0,0,0,0,0,0,0
+pairs,2,normal2,True,212,0,0,0,0,0,0,0,0,0
+pairs,2,rl10,False,211,74,74,6,6,72,72,0,0,0
+pairs,3,cf12,False,209,190,190,9,9,178,178,0,0,0
+pairs,3,cf6,False,208,69,69,8,8,62,62,0,0,0
+pairs,3,normal,True,212,0,0,0,0,0,0,0,0,0
+pairs,3,normal b,True,213,16,12,4,4,11,7,4,4,0
+pairs,3,normal cf5,True,212,0,0,0,0,0,0,0,0,0
+pairs,3,rl10,False,211,93,93,5,5,93,93,0,0,0
+pairs,4,cf12,False,209,40,40,3,3,37,37,0,0,0
+pairs,4,cf6,False,208,0,0,0,0,0,0,0,0,0
+pairs,4,normal b,True,213,4,4,1,1,2,2,0,0,0
+pairs,4,normal cf6,True,212,0,0,0,0,0,0,0,0,0
+pairs,4,normal r,True,212,0,0,0,0,0,0,0,0,0
+pairs,4,rl10,False,211,29,29,5,5,29,29,0,0,0
+pairs,5,cf12,False,209,171,171,11,11,158,158,0,0,0
+pairs,5,cf6,False,208,70,70,6,6,68,68,0,0,0
+pairs,5,normal b,True,213,69,69,13,13,53,53,0,0,0
+pairs,5,normal eo,True,212,116,116,6,6,113,113,0,0,0
+pairs,5,normal r1,True,208,155,155,9,9,145,145,0,0,0
+pairs,5,rl10,False,211,85,85,4,4,83,83,0,0,0
+pairs,6,cf12,False,209,186,186,12,12,171,171,0,0,0
+pairs,6,cf6,False,208,42,42,7,7,38,38,0,0,0
+pairs,6,normal b,True,213,19,15,5,5,11,7,4,4,0
+pairs,6,normal cf,True,212,7,7,2,2,5,5,0,0,0
+pairs,6,normal cf2,True,210,0,0,0,0,0,0,0,0,0
+pairs,6,rl10,False,211,78,78,7,7,74,74,0,0,0
