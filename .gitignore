@@ -13,3 +13,11 @@ data/
 # personal/proposal documents (decide later)
 *.docx
 *.pptx
+
+# Original chiller data and local dashboard exports
+/RP-1043/
+/ASHRAE RP-1043.zip
+FrostByte_2019.csv
+/demo-scores.csv
+/predictions.csv
+/earlier.csv

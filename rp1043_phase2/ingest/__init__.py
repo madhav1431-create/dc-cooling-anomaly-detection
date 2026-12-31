@@ -1,1 +1,1 @@
-"""Local scoring of a single unlabeled RP-1043-style recording."""
+"""Local RP-1043 recording and FrostByte snapshot analysis."""

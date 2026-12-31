@@ -1,0 +1,10 @@
+!frozen/forest.npz
+!frozen/transfer.npz
+*.joblib
+*.pkl
+*.xlsx
+*.xls
+*.zip
+FrostByte*.csv
+.local/
+runs/

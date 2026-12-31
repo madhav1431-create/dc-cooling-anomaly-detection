@@ -1,6 +1,20 @@
 # Cooling anomaly detection and chiller fault diagnosis
 
-This project follows two studies. Phase 1 explores anomaly detection on Marconi100 supercomputer telemetry. Phase 2 uses labeled ASHRAE RP-1043 chiller experiments to detect warnings, confirm them and identify six fault types.
+Phase 1 explores anomaly detection on Marconi100 supercomputer telemetry. Phase 2 uses labeled ASHRAE RP-1043 chiller experiments to detect warnings, confirm them and identify six fault types.
+
+## FrostByte · Chiller transfer study
+
+Can the same warning system work on a different chiller? An RP-1043-only snapshot model flagged **993 of 1,000 healthy FrostByte readings**. We adapted a separate detector using eight temperatures, 50 labeled FrostByte examples and 10 additional healthy readings per fit. The original RP-1043 detector remains the default.
+
+| Repeat test on clean snapshots | Guarded v4 | Sensitive v4 | Improved v5 |
+|---|---:|---:|---:|
+| Mild condenser flow faults correctly named and flagged | 20.34% | 32.40% | **32.47%** |
+| All faulty readings flagged | 95.41% | 96.11% | **96.12%** |
+| Healthy readings flagged | 0.41% | 1.15% | **0.00%** |
+
+Each column averages 60 matched evaluations on the same 1,624 readings. **Most mild faults still went undetected.** In a separate stress test of the saved v5 model, simulated sensor noise of 0.02 °C standard deviation raised the healthy alarm rate to 1.14%. These results do not establish a field false-alarm guarantee.
+
+[Run the dashboard and try a sample](frostbyte/README.md) · [Compare all stages](frostbyte/paper/README.md) · [Check sensor sensitivity](frostbyte/validation/README.md) · [Reproduce the experiments](frostbyte/REPRODUCE.md)
 
 ## Phase 2 · ChillerScope
 

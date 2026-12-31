@@ -1,6 +1,27 @@
-# Analyze another recording locally
+# Analyze a CSV locally
 
-The [standalone dashboard](../dashboard/ChillerScope.html) replays the lab study without installing anything. This optional application scores new data locally using the trained models. Run it from the Phase 2 root after creating the [training artifacts](../REPRODUCE.md). The local project used for the study already has these artifacts.
+The optional Streamlit app opens on **RP-1043**. Choose **FrostByte** for independent temperature snapshots. Each mode uses its own CSV format and scoring rules. Switching datasets clears the previous FrostByte results, so download any predictions you want to keep first.
+
+## FrostByte snapshots
+
+From the repository root, install the small set of [dashboard dependencies](../../frostbyte/requirements.txt) and start the app. The bundled FrostByte model runs without RP-1043 training files.
+
+```powershell
+python -m pip install -r frostbyte/requirements.txt
+python -m streamlit run rp1043_phase2/ingest/app.py --server.address 127.0.0.1
+```
+
+1. Select **FrostByte** and download its CSV template. Supply one steady-state snapshot per row, with eight finite temperatures in °C. Use UTF-8 and commas. The limit is 10 MB and 25,000 readings.
+2. Match the water inlets and outlets (`TEI > TEO`, `TCO > TCI`), refrigerant temperatures (`TRC > TRE`) and compressor suction and discharge channels (`T_suc`, `TR_dis`). The app rejects the entire upload if a required value is invalid. These checks cannot establish sensor quality or units.
+3. Choose **Analyze snapshots**. Switch between **Guarded v4** (default), **Sensitive v4** and **Improved v5** to see the warning totals and affected rows. The three rules share a proposed diagnosis. Only v5 changes the condenser flow warning using the two temperature checks. Reduced condenser flow and condenser fouling are different faults.
+4. **Review** means there is a suggested fault without an alarm. There is no time-based confirmation in this mode. The prediction download always includes all rows, three warning flags, the v5 reason and the selected rule and status. The diagnosis codes are `fwc` for reduced condenser flow, `fwe` for reduced evaporator flow, `rl` for refrigerant leak, `nc` for non-condensable gases and `normal`.
+5. Open **Research comparison** to compare the original and repeat experiments under different inlet conditions. These studies repeatedly sampled one chiller. The values describe those experiments, separate from the selected upload. Most mild cases were missed. Some inlet groups exceeded the 1% false alarm target. Independent simulated noise with a standard deviation of 0.02 °C pushed the saved v5 model to 1.14% mean false alarms. Use the model only for research.
+
+Run the dashboard integration tests from the repository root with `python -B -m unittest rp1043_phase2.ingest.test_frostbyte_ui`.
+
+## RP-1043 recordings
+
+The [standalone dashboard](../dashboard/ChillerScope.html) replays the lab study without installing anything. For RP-1043 scoring, install the [full local dependencies](../requirements-local.txt), create the [training artifacts](../REPRODUCE.md) and run from the Phase 2 root.
 
 ```powershell
 python -m streamlit run ingest/app.py --server.address 127.0.0.1

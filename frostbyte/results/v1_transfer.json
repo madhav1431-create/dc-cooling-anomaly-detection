@@ -1,0 +1,312 @@
+{
+  "threshold": 0.743147693350757,
+  "labels": [
+    "normal",
+    "fwc",
+    "fwe",
+    "rl",
+    "nc"
+  ],
+  "source_test_runs": [
+    "fwc10",
+    "fwe10",
+    "nc1",
+    "normal",
+    "normal cf4",
+    "rl10"
+  ],
+  "source": {
+    "rows": 1268,
+    "healthy": 423,
+    "faults": 845,
+    "detected": 235,
+    "false_warnings": 7,
+    "recall": 0.2781065088757396,
+    "false_rate": 0.016548463356973995,
+    "balanced_accuracy": 0.6307790227593828,
+    "auc": 0.8476534195028466,
+    "correct": 734,
+    "accuracy": 0.5788643533123028,
+    "macro_f1": 0.5072761055557631,
+    "matrix": [
+      [
+        402,
+        0,
+        6,
+        15,
+        0
+      ],
+      [
+        138,
+        58,
+        0,
+        16,
+        0
+      ],
+      [
+        163,
+        0,
+        33,
+        12,
+        0
+      ],
+      [
+        175,
+        0,
+        0,
+        36,
+        0
+      ],
+      [
+        7,
+        0,
+        1,
+        1,
+        205
+      ]
+    ],
+    "by_class": [
+      {
+        "label": "normal",
+        "n": 423,
+        "flagged": 7,
+        "correct": 402
+      },
+      {
+        "label": "fwc",
+        "n": 212,
+        "flagged": 33,
+        "correct": 58
+      },
+      {
+        "label": "fwe",
+        "n": 208,
+        "flagged": 8,
+        "correct": 33
+      },
+      {
+        "label": "rl",
+        "n": 211,
+        "flagged": 3,
+        "correct": 36
+      },
+      {
+        "label": "nc",
+        "n": 214,
+        "flagged": 191,
+        "correct": 205
+      }
+    ]
+  },
+  "external": {
+    "rows": 5000,
+    "healthy": 1000,
+    "faults": 4000,
+    "detected": 3379,
+    "false_warnings": 993,
+    "recall": 0.84475,
+    "false_rate": 0.993,
+    "balanced_accuracy": 0.42587499999999995,
+    "auc": 0.41889025,
+    "correct": 1001,
+    "accuracy": 0.2002,
+    "macro_f1": 0.070822135610868,
+    "matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        1000
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        999
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1000
+      ],
+      [
+        319,
+        0,
+        0,
+        0,
+        681
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1000
+      ]
+    ],
+    "by_class": [
+      {
+        "label": "normal",
+        "n": 1000,
+        "flagged": 993,
+        "correct": 0
+      },
+      {
+        "label": "fwc",
+        "n": 1000,
+        "flagged": 974,
+        "correct": 1
+      },
+      {
+        "label": "fwe",
+        "n": 1000,
+        "flagged": 966,
+        "correct": 0
+      },
+      {
+        "label": "rl",
+        "n": 1000,
+        "flagged": 439,
+        "correct": 0
+      },
+      {
+        "label": "nc",
+        "n": 1000,
+        "flagged": 1000,
+        "correct": 1000
+      }
+    ],
+    "unique_inputs": 5000,
+    "out_of_train_range": {
+      "TEI": 1930,
+      "TEO": 1782,
+      "TCI": 1441,
+      "TCO": 258,
+      "TRE": 2111,
+      "TRC": 1363,
+      "T_suc": 96,
+      "TR_dis": 0,
+      "water_evap": 118,
+      "water_cond": 0,
+      "evap_approach": 834,
+      "cond_approach": 1107,
+      "suction_sh": 897,
+      "discharge_sh": 67,
+      "lift": 2766,
+      "eff_evap": 429,
+      "eff_cond": 594
+    },
+    "outside_any": 4083,
+    "by_severity": [
+      {
+        "label": "normal",
+        "level": 0,
+        "n": 1000,
+        "flagged": 993,
+        "correct": 0
+      },
+      {
+        "label": "fwc",
+        "level": 1,
+        "n": 258,
+        "flagged": 253,
+        "correct": 0
+      },
+      {
+        "label": "fwc",
+        "level": 2,
+        "n": 265,
+        "flagged": 259,
+        "correct": 0
+      },
+      {
+        "label": "fwc",
+        "level": 3,
+        "n": 268,
+        "flagged": 261,
+        "correct": 0
+      },
+      {
+        "label": "fwc",
+        "level": 4,
+        "n": 209,
+        "flagged": 201,
+        "correct": 1
+      },
+      {
+        "label": "fwe",
+        "level": 1,
+        "n": 246,
+        "flagged": 243,
+        "correct": 0
+      },
+      {
+        "label": "fwe",
+        "level": 2,
+        "n": 250,
+        "flagged": 241,
+        "correct": 0
+      },
+      {
+        "label": "fwe",
+        "level": 3,
+        "n": 273,
+        "flagged": 258,
+        "correct": 0
+      },
+      {
+        "label": "fwe",
+        "level": 4,
+        "n": 231,
+        "flagged": 224,
+        "correct": 0
+      },
+      {
+        "label": "rl",
+        "level": 1,
+        "n": 571,
+        "flagged": 439,
+        "correct": 0
+      },
+      {
+        "label": "rl",
+        "level": 2,
+        "n": 429,
+        "flagged": 0,
+        "correct": 0
+      },
+      {
+        "label": "nc",
+        "level": 1,
+        "n": 333,
+        "flagged": 333,
+        "correct": 333
+      },
+      {
+        "label": "nc",
+        "level": 2,
+        "n": 256,
+        "flagged": 256,
+        "correct": 256
+      },
+      {
+        "label": "nc",
+        "level": 3,
+        "n": 242,
+        "flagged": 242,
+        "correct": 242
+      },
+      {
+        "label": "nc",
+        "level": 4,
+        "n": 169,
+        "flagged": 169,
+        "correct": 169
+      }
+    ]
+  }
+}
